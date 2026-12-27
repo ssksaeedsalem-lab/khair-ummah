@@ -1,0 +1,15 @@
+Khair Ummah wordmark and icon
+
+The words خير أمة in /brand/khair-ummah-wordmark*.svg and /icon.svg are
+vector outlines shaped from Amiri Quran Regular. They are not plain-text
+substitutes and do not depend on a viewer having the font installed.
+
+Amiri Quran is copyright 2010–2022 The Amiri Quran Project Authors
+(https://github.com/aliftype/amiri), licensed under the SIL Open Font
+License, Version 1.1. The complete license is supplied in amiri-OFL.txt.
+The reading font and its license remain in src/assets/fonts and the built
+application. No Thmanyah font is used for this replacement wordmark.
+
+The scholar illustrations in src/components/ScholarIllustration.jsx are
+original geometric manuscript/arch seals. They are symbolic illustrations,
+not portraits, likenesses, or representations of scholar photographs.

@@ -1,0 +1,10 @@
+Thmanyah font notice
+
+Copyright © 2016 Thmanyah Publishing and Distribution, with Reserved Font Name
+"thmanyah". Official license: https://font.thmanyah.com/licenses-en
+
+The static Khair Ummah wordmark images in /brand were rendered once with the
+official Thmanyah font as a branding/design asset. No Thmanyah font binary is
+included in the application, publicly hosted, or embedded for extraction. The
+application's readable interface and Qur'an text continue to use the existing
+Amiri Quran and IBM Plex Sans Arabic fonts under their existing notices.
