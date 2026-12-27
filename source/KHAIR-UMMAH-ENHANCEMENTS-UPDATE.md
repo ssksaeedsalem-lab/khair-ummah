@@ -1,7 +1,7 @@
 # Khair Ummah — prayer and multiplied-adhkar enhancements
 
 **Report date:** 2026-12-26 (Asia/Dubai)  
-**Status:** implemented and validated on the local production build. The public GitHub Pages site and the staging repository have **not** been changed by this pass.
+**Status:** implemented, validated, and published to GitHub Pages. The public site and staging repository now contain this enhancement release.
 
 ## Implemented
 
@@ -34,6 +34,7 @@
 - Production-base-path browser check: **4/4 configurations passed** — Arabic/English at 1440×900 and 390×844. Home and prayer page each rendered six rows; the adhkar route rendered seven groups plus one additional card; no horizontal overflow, page errors, or failed local responses were found.
 - Evidence: `.research/enhancement-production-check.json` and the reusable `.research/enhancement-production-check.mjs`.
 - Live provider checks: Aladhan returned HTTP 200 / code 200 with `Asia/Dubai` and all six timings; Photon returned HTTP 200 with a result. These are point-in-time availability checks, not guarantees of future service. Evidence: `.research/enhancement-live-check.json`.
+- Public deployment check: `https://ssksaeedsalem-lab.github.io/khair-ummah/` returned HTTP 200; the published JavaScript asset, six prayer rows, eight adhkar sections (seven groups plus the additional card), and the Tirmidhi source link were verified in Chromium with no page errors.
 
 ## Primary text checks
 
@@ -52,4 +53,4 @@ The selected cards were checked against the linked primary pages, including:
 - External prayer and place services require connectivity. Cached timings remain subject to their date/location/method matching rules.
 - The verified-image fallback remains in effect: images are not treated as authority for religious wording.
 - Adhan audio remains excluded because redistribution rights are unverified.
-- The published baseline remains commit `4efb66e` at `https://ssksaeedsalem-lab.github.io/khair-ummah/`; this enhancement build is ready for a separate deployment decision.
+- Published at `https://ssksaeedsalem-lab.github.io/khair-ummah/` from commit `d90a326b756358357f80df0f6a54ee3caf4b6ec8`; the GitHub Pages build completed and the public browser check passed.
