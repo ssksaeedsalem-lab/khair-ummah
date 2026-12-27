@@ -34,9 +34,9 @@ test('English readers and catalogues use localized metadata while sacred text st
   await page.goto('/#/quran/1/1');
   await expect(page.locator('.surah-header h2')).toHaveText('Al-Faatiha');
   await expect(page.locator('.verse-row').first().locator('.ayah-content')).toHaveAttribute('dir', 'rtl');
-  await page.goto('/#/library/risalat-al-tawhid');
-  await expect(page.locator('.book-detail-info')).toContainText('First edition · 1315 AH · 1897 CE');
-  await expect(page.locator('.book-detail-info')).toContainText('Scanned PDF · 144 pages');
+  await page.goto('/#/prayer');
+  await expect(page.locator('.prayer-page')).toBeVisible();
+  await expect(page.locator('.prayer-method-card')).toContainText('Calculation method');
   await page.goto('/#/hadith/nawawi/1');
   await expect(page.locator('.hadith-list-title')).toContainText('Al-Arba’in al-Nawawiyyah');
   await expect(page.locator('.hadith-list-title')).toContainText('Imam Yahya ibn Sharaf an-Nawawi');

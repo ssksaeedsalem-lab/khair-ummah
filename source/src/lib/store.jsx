@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { readStorage, writeStorage } from './utils';
+import { calculateReadingStreak, localDateKey } from './prayer';
 
 const AppContext = createContext(null);
 
@@ -17,10 +18,11 @@ function currentRoute() {
 export function AppProvider({ children }) {
   const [route, setRoute] = useState(currentRoute);
   const [settings, setSettings] = usePersistentState('jami-settings-v1', { theme: 'light', lang: 'ar', fontSize: 30 });
-  const [bookmarks, setBookmarks] = usePersistentState('jami-bookmarks-v1', { quran: [], hadith: [], adhkar: [], books: [] });
+  const [bookmarks, setBookmarks] = usePersistentState('jami-bookmarks-v1', { quran: [], hadith: [], adhkar: [], tafsir: [] });
   const [lastRead, setLastRead] = usePersistentState('jami-last-read-v1', { surah: 1, ayah: 1, page: 1, updatedAt: null });
   const [history, setHistory] = usePersistentState('jami-history-v1', []);
   const [counters, setCounters] = usePersistentState('jami-counters-v1', {});
+  const [quranReading, setQuranReading] = usePersistentState('jami-quran-reading-v1', { days: [] });
   const [toast, setToast] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
@@ -30,6 +32,7 @@ export function AppProvider({ children }) {
   const [adhkarData, setAdhkarData] = useState({});
   const quranPromise = useRef(null);
   const toastTimer = useRef(null);
+  const readingStreak = useMemo(() => calculateReadingStreak(quranReading?.days), [quranReading]);
 
   const notify = useCallback((message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -73,6 +76,17 @@ export function AppProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    // Remove book bookmarks/history from older versions without affecting
+    // Qur’an, hadith, adhkar, or tafsir saved items.
+    setBookmarks((current) => {
+      const next = { ...(current || {}) };
+      delete next.books;
+      return next;
+    });
+    setHistory((current) => (Array.isArray(current) ? current : []).filter((item) => item?.type !== 'book' && item?.type !== 'books'));
+  }, [setBookmarks, setHistory]);
+
+  useEffect(() => {
     const onHash = () => setRoute(currentRoute());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -84,9 +98,9 @@ export function AppProvider({ children }) {
     document.documentElement.dir = settings.lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.style.setProperty('--quran-size', `${settings.fontSize}px`);
     document.documentElement.style.colorScheme = settings.theme;
-    document.title = settings.lang === 'ar' ? 'خير أمة | Khair Ummah — مكتبة القرآن والعلم' : 'Khair Ummah — Qur’an, Sunnah & Adhkar';
+    document.title = settings.lang === 'ar' ? 'خير أمة | Khair Ummah — القرآن والعلم ومواقيت الصلاة' : 'Khair Ummah — Qur’an, Sunnah, Adhkar & Prayer Times';
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = settings.lang === 'ar' ? 'خير أمة | Khair Ummah — مكتبة للقرآن والتفسير والحديث والأذكار والكتب.' : 'Khair Ummah — Qur’an, tafsir, hadith, adhkar and a digital library.';
+    if (description) description.content = settings.lang === 'ar' ? 'خير أمة | Khair Ummah — القرآن والتفسير والحديث والأذكار ومواقيت الصلاة.' : 'Khair Ummah — Qur’an, tafsir, hadith, adhkar and prayer times.';
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = settings.theme === 'dark' ? '#292824' : '#f8f4ec';
     const colorScheme = document.querySelector('meta[name="color-scheme"]');
@@ -148,12 +162,22 @@ export function AppProvider({ children }) {
     });
   }, [setHistory]);
 
+  const markQuranReading = useCallback(() => {
+    const today = localDateKey();
+    setQuranReading((current) => {
+      const days = Array.isArray(current?.days) ? current.days : [];
+      if (days.includes(today)) return current;
+      return { days: [...days, today].sort() };
+    });
+  }, [setQuranReading]);
+
   const updateLastRead = useCallback((surah, ayah, page) => {
     const value = { surah: Number(surah), ayah: Number(ayah), page: Number(page) || 1, updatedAt: Date.now() };
     setLastRead(value);
+    markQuranReading();
     addHistory({ type: 'quran', id: `${surah}:${ayah}`, title: settings.lang === 'ar' ? `سورة ${surah} • الآية ${ayah}` : `Surah ${surah} · Ayah ${ayah}`, route: `quran/${surah}/${ayah}` });
     return value;
-  }, [addHistory, setLastRead, settings.lang]);
+  }, [addHistory, markQuranReading, setLastRead, settings.lang]);
 
   const incrementCounter = useCallback((id, target = 1) => {
     setCounters((current) => {
@@ -220,9 +244,10 @@ export function AppProvider({ children }) {
   const value = useMemo(() => ({
     route, navigate, settings, setSettings, bookmarks, toggleBookmark, isBookmarked,
     lastRead, updateLastRead, history, addHistory, counters, incrementCounter, resetCounter,
+    readingStreak, markQuranReading,
     toast, notify, searchOpen, setSearchOpen, quranData, quranError, loadQuran,
     hadithData, loadHadith, adhkarData, loadAdhkarCategory, installPrompt, clearInstallPrompt,
-  }), [route, navigate, clearInstallPrompt, settings, setSettings, bookmarks, toggleBookmark, isBookmarked, lastRead, updateLastRead, history, addHistory, counters, incrementCounter, resetCounter, toast, notify, searchOpen, quranData, quranError, loadQuran, hadithData, loadHadith, adhkarData, loadAdhkarCategory, installPrompt]);
+  }), [route, navigate, clearInstallPrompt, settings, setSettings, bookmarks, toggleBookmark, isBookmarked, lastRead, updateLastRead, history, addHistory, counters, incrementCounter, resetCounter, readingStreak, markQuranReading, toast, notify, searchOpen, quranData, quranError, loadQuran, hadithData, loadHadith, adhkarData, loadAdhkarCategory, installPrompt]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen, Search, ChevronLeft, ChevronRight, ExternalLink, RefreshCw,
   Copy, Bookmark, GitCompareArrows, ShieldCheck, LoaderCircle, ArrowLeft,
-  ArrowRight, X, LibraryBig,
+  ArrowRight, X,
 } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { cx, normalizeArabicCompact, copyText, translate } from '../lib/utils';

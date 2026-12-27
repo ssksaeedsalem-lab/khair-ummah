@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
 const revealSelector = [
-  '.content-card', '.quick-access-card', '.featured-book', '.scholar-chip',
+  '.content-card', '.quick-access-card', '.scholar-chip',
   '.source-registry-card', '.settings-card', '.surah-reader', '.mushaf-page',
-  '.library-book-card', '.hadith-collection-card', '.dhikr-card',
+  '.hadith-collection-card', '.dhikr-card',
   '.global-result-card', '.search-ayah-result',
 ].join(',');
 

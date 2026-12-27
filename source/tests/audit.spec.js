@@ -7,7 +7,7 @@ function mockJson(route, body) {
 
 test('saved tafsir links restore the selected edition and have a tafsir filter', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('jami-bookmarks-v1', JSON.stringify({ quran: [], hadith: [], adhkar: [], books: [], tafsir: ['ibn-kathir:2:255'] }));
+    localStorage.setItem('jami-bookmarks-v1', JSON.stringify({ quran: [], hadith: [], adhkar: [], tafsir: ['ibn-kathir:2:255'] }));
   });
   await page.goto('/#/bookmarks');
   await expect(page.locator('.saved-card')).toHaveCount(1);
@@ -36,9 +36,9 @@ test('mobile controls have accessible names and heading levels do not skip', asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/home');
   await expect(page.locator('.search-trigger')).toHaveAttribute('aria-label', /ابحث/);
-  await page.goto('/#/library');
-  const coverButtons = page.locator('.book-cover-button');
-  await expect(coverButtons.first()).toHaveAttribute('aria-label', /فتح تفاصيل/);
+  await page.goto('/#/prayer');
+  await expect(page.locator('.prayer-page')).toBeVisible();
+  await expect(page.locator('.prayer-location-card')).toBeVisible();
   const headingLevels = await page.locator('main h1, main h2, main h3').evaluateAll((nodes) => nodes.map((node) => Number(node.tagName[1])));
   for (let index = 1; index < headingLevels.length; index += 1) {
     expect(headingLevels[index] - headingLevels[index - 1]).toBeLessThanOrEqual(1);

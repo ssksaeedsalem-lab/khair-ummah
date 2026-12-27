@@ -91,16 +91,17 @@ export default function SettingsPage() {
       notify(settings.lang === 'ar' ? 'تعذر فتح نافذة التثبيت؛ اتبع تعليمات المتصفح.' : 'The install window could not open; follow your browser instructions.', 'error');
     }
   };
+  const isAppDataKey = (key) => key.startsWith('jami-') || key.startsWith('khair-prayer-');
   const exportData = () => {
     const data = {};
-    Object.keys(localStorage).filter((key) => key.startsWith('jami-')).forEach((key) => { try { data[key] = JSON.parse(localStorage.getItem(key)); } catch { data[key] = localStorage.getItem(key); } });
+    Object.keys(localStorage).filter(isAppDataKey).forEach((key) => { try { data[key] = JSON.parse(localStorage.getItem(key)); } catch { data[key] = localStorage.getItem(key); } });
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'jami-data-backup.json'; link.click(); URL.revokeObjectURL(url);
     notify(settings.lang === 'ar' ? 'تم تجهيز نسخة من بياناتك' : 'Your data backup is ready');
   };
   const clearData = () => {
     if (!window.confirm(settings.lang === 'ar' ? 'سيتم مسح المحفوظات والتفضيلات من هذا الجهاز. هل تريد المتابعة؟' : 'This will clear saved items and preferences on this device. Continue?')) return;
-    Object.keys(localStorage).filter((key) => key.startsWith('jami-')).forEach((key) => localStorage.removeItem(key));
+    Object.keys(localStorage).filter(isAppDataKey).forEach((key) => localStorage.removeItem(key));
     window.location.reload();
   };
   const installSteps = device === 'ios'

@@ -1,18 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, BookOpen, MessageSquareText, ScrollText, LibraryBig, Sparkles, X, ArrowLeft, ArrowRight, ExternalLink, LoaderCircle, ShieldCheck, Globe2 } from 'lucide-react';
+import { Search, BookOpen, MessageSquareText, ScrollText, Sparkles, X, ArrowLeft, ArrowRight, ExternalLink, LoaderCircle, ShieldCheck, Globe2 } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { cx, normalizeArabicCompact, translate } from '../lib/utils';
 import hadithSeed from '../data/hadith-seed.json';
 import adhkarSeed from '../data/adhkar-seed.json';
-import { books, tafsirs } from '../data/library';
-import { bookAuthor, collectionName, surahName, tafsirAuthor, tafsirName } from '../lib/bilingual';
+import { tafsirs } from '../data/library';
+import { collectionName, surahName, tafsirAuthor, tafsirName } from '../lib/bilingual';
 import { Badge, EmptyState, PageHeader } from '../components/Ui';
 
 const typeMeta = {
   quran: { ar: 'القرآن', en: 'Qur’an', icon: BookOpen },
   hadith: { ar: 'الحديث', en: 'Hadith', icon: MessageSquareText },
   tafsir: { ar: 'التفسير', en: 'Tafsir', icon: ScrollText },
-  books: { ar: 'الكتب', en: 'Books', icon: LibraryBig },
   adhkar: { ar: 'الأذكار', en: 'Adhkar', icon: Sparkles },
 };
 
@@ -62,14 +61,11 @@ export default function SearchPage({ modal = false, onClose }) {
         hadithResultCount += 1;
       }
     }));
-    books.forEach((book) => {
-      if (normalizeArabicCompact(`${book.titleAr} ${book.titleEn} ${book.authorAr} ${book.authorEn} ${book.descriptionAr}`).includes(normalized)) entries.push({ type: 'books', id: book.id, title: settings.lang === 'ar' ? book.titleAr : book.titleEn, text: bookAuthor(book, settings.lang), route: `library/${book.id}`, source: bookAuthor(book, settings.lang) });
-    });
     [...adhkarSeed.items, ...Object.values(adhkarData).flatMap((category) => category.items)].forEach((item) => {
       if (entries.filter((entry) => entry.type === 'adhkar').length < 25 && normalizeArabicCompact(`${item.text} ${item.source || ''}`).includes(normalized)) entries.push({ type: 'adhkar', id: item.id, title: item.categoryTitle || item.source || (settings.lang === 'ar' ? 'ذكر' : 'Dhikr'), text: item.text, route: item.official ? `adhkar/official/${item.categoryId}` : `adhkar/${item.categoryId === 'both' ? 'morning' : item.categoryId}`, rtl: true });
     });
     tafsirs.forEach((book) => {
-      if (normalizeArabicCompact(`${book.ar} ${book.en} ${book.authorAr}`).includes(normalized)) entries.push({ type: 'tafsir', id: book.id, title: tafsirName(book, settings.lang), text: tafsirAuthor(book, settings.lang), route: `tafsir/1/1/${book.id}`, source: settings.lang === 'ar' ? 'مؤشر كتاب' : 'Book index' });
+      if (normalizeArabicCompact(`${book.ar} ${book.en} ${book.authorAr}`).includes(normalized)) entries.push({ type: 'tafsir', id: book.id, title: tafsirName(book, settings.lang), text: tafsirAuthor(book, settings.lang), route: `tafsir/1/1/${book.id}`, source: settings.lang === 'ar' ? 'مصدر تفسير' : 'Tafsir source' });
     });
     return entries;
   }, [query, quranData, hadithData, adhkarData, settings.lang]);

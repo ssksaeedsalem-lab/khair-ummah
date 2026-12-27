@@ -16,10 +16,8 @@ export default defineConfig({
       // globPatterns already includes the manifest and SVG icon.
       manifest: false,
       workbox: {
-        // Cache the app shell, fonts, branding, covers and license notices.
-        // PDFs deliberately remain on-demand because the scanned books are large.
+        // Cache the app shell, fonts, branding and license notices.
         globPatterns: ['**/*.{js,css,html,svg,ttf,webmanifest,png,jpg,jpeg,txt}'],
-        globIgnores: ['**/pdf-*.js', '**/pdf.worker*'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,

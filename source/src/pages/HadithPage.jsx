@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   MessageSquareText, Search, BookOpen, Bookmark, Copy, Share2, ExternalLink,
-  Download, LoaderCircle, ChevronLeft, ChevronRight, ShieldCheck, LibraryBig,
+  Download, LoaderCircle, ChevronLeft, ChevronRight, ShieldCheck,
   Filter, ArrowLeft, ArrowRight, RefreshCw, CheckCircle2,
 } from 'lucide-react';
 import { useApp } from '../lib/store';
-import { cx, normalizeArabicCompact, copyText, shareText, translate } from '../lib/utils';
+import { appRouteUrl, cx, normalizeArabicCompact, copyText, shareText, translate } from '../lib/utils';
 import hadithSeed from '../data/hadith-seed.json';
 import { collectionAuthor, collectionName } from '../lib/bilingual';
 import { Badge, EmptyState, ErrorState, IconButton, PageHeader } from '../components/Ui';
@@ -73,7 +73,7 @@ export default function HadithPage() {
   };
   const shareHadith = async () => {
     if (!selectedHadith) return;
-    const result = await shareText(collectionName(collection, settings.lang), selectedHadith.text, `${window.location.origin}/#/hadith/${collectionId}/${selectedHadith.hadithnumber}`);
+    const result = await shareText(collectionName(collection, settings.lang), selectedHadith.text, appRouteUrl(`hadith/${collectionId}/${selectedHadith.hadithnumber}`));
     if (result === 'copied') notify(t('copied'));
   };
   const hadithKey = selectedHadith ? `${collectionId}:${selectedHadith.hadithnumber}` : '';

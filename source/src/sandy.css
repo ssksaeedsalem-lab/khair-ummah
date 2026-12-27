@@ -154,18 +154,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .loading-state .brand-compact-wordmark { font-size: 22px; margin-inline: auto; }
 .loading-state > span:last-child { width: 100%; }
 
-[data-theme='dark'] .button-primary,
-[data-theme='dark'] .home-search .button,
-[data-theme='dark'] .category-chip.active,
-[data-theme='dark'] .bookmarks-tabs button.active,
-[data-theme='dark'] .search-type-tabs button.active,
-[data-theme='dark'] .surah-list-item.active .surah-list-number,
-[data-theme='dark'] .toast,
-[data-theme='dark'] .pdf-rendering-note { color: #292824; }
-[data-theme='dark'] .category-chip.active > span,
-[data-theme='dark'] .bookmarks-tabs button.active > span,
-[data-theme='dark'] .search-type-tabs button.active > span { color: #292824; }
-[data-theme='dark'] .pdf-state { background: var(--surface-2); }
+[data-theme='dark'] .button-primary, [data-theme='dark'] .home-search .button, [data-theme='dark'] .bookmarks-tabs button.active, [data-theme='dark'] .search-type-tabs button.active, [data-theme='dark'] .surah-list-item.active .surah-list-number, [data-theme='dark'] .toast { color: #292824; }
+[data-theme='dark'] .bookmarks-tabs button.active > span, [data-theme='dark'] .search-type-tabs button.active > span { color: #292824; }
 
 /* Home: quiet sand, not a dark dashboard or a gradient-heavy hero */
 .hero-card {
@@ -205,42 +195,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .round-arrow { background: var(--gold-2); color: var(--gold-dark); }
 .round-arrow:hover { background: var(--gold); color: #292824; }
 .home-section { margin-top: 36px; }
-.featured-books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 690px; gap: 20px; }
-.featured-book-info strong { color: var(--heading); }
-.featured-book-info > span { color: var(--green-2); }
 .scholar-chip, .recent-list button { border-color: var(--line); border-radius: 13px; }
 .scholar-chip:hover { border-color: var(--gold); }
-
-/* Book covers retain the three local PDF editions and their provenance. */
-.book-cover { border-radius: 10px 16px 16px 10px; box-shadow: 0 10px 22px rgba(91, 76, 57, .13); }
-.cover-forest { background: #8a6238; }
-.cover-olive { background: #75654f; }
-.cover-gold { background: #8a6238; }
-.cover-clay { background: #8a5947; }
-.cover-night { background: #6f6252; }
-.book-cover-photo { padding: 0; background: var(--surface-2); border-inline-start: 4px solid var(--line-strong); }
-.book-cover > span, .book-cover-footer { color: #fffaf0; }
-.book-cover-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.book-cover-photo-label { position: absolute; inset-inline-end: 9px; bottom: 9px; padding: 3px 7px; border-radius: 6px; background: rgba(64, 59, 53, .82); color: #fffaf0; font-size: 9px; letter-spacing: 1px; }
-.library-stats, .methodology-card, .scholars-intro { background: var(--gold-2); color: var(--heading); border: 1px solid var(--line); border-radius: 17px; }
-.library-stats { padding: 19px 23px; }
-.library-stats strong { color: var(--gold-dark); }
-.library-stats span, .library-stats-note span { color: var(--muted) !important; }
-.library-controls { padding: 13px 16px; border-radius: 14px; }
-.category-chip { border-color: var(--line); border-radius: 22px; }
-.category-chip.active { background: var(--green-2); border-color: var(--green-2); }
-.library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.library-book-card { border-radius: 18px; }
-.book-cover-button { background: var(--surface-2); padding: 22px 22px 0; }
-.library-book-card .book-cover { max-width: 174px; }
-.library-book-info { padding: 17px 19px 16px; }
-.library-book-title h2 { color: var(--heading); font-size: 16px; }
-.library-book-description { color: var(--muted); font-size: 11px; }
-.library-book-actions { border-top-color: var(--line); }
-.book-detail-modal { width: min(800px, 100%); }
-.book-detail-info h2 { color: var(--heading); }
-.book-license-box { background: var(--surface-2); }
-.book-license-box a { display: inline-flex; align-items: center; gap: 4px; color: var(--green-2); font-size: 10px; }
+.methodology-card, .scholars-intro { background: var(--gold-2); color: var(--heading); border: 1px solid var(--line); border-radius: 17px; }
 .content-method-note { border-color: var(--line-strong); border-radius: 14px; }
 
 /* Readers: warm paper and soft gold highlights */
@@ -251,7 +208,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .verse-row-current { background: color-mix(in srgb, var(--gold) 13%, var(--surface)); }
 .verse-row-current .ayah-content { color: var(--green-2); }
 .ayah-number { border-color: var(--gold); color: var(--gold-dark); }
-.mode-tabs, .category-chips, .bookmarks-tabs, .search-type-tabs { border-color: var(--line); }
+.mode-tabs, .bookmarks-tabs, .search-type-tabs { border-color: var(--line); }
 .mode-tabs button.active { background: var(--surface); color: var(--green-2); }
 .audio-player { background: var(--surface); color: var(--text); border-color: var(--line-strong); box-shadow: var(--shadow-lg); }
 .audio-disc { background: var(--gold-2); color: var(--gold-dark); }
@@ -306,40 +263,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .theme-options button.active, .language-options button.active { border-color: var(--gold); background: var(--gold-2); color: var(--gold-dark); }
 .global-result-card:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold-2) 20%, var(--surface)); }
 .global-result-icon.result-quran { background: var(--gold-2); color: var(--gold-dark); }
-.global-result-icon.result-books { background: var(--surface-3); color: var(--heading); }
-
-/* PDF reader remains local and on demand. */
-.pdf-reader-page { max-width: 1440px; margin: 0 auto; }
-.pdf-reader-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.pdf-reader-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 22px; }
-.pdf-reader-heading h1 { margin: 6px 0 3px; color: var(--heading); font-family: 'Amiri Quran', serif; font-size: 32px; font-weight: 400; line-height: 1.4; }
-.pdf-reader-heading p { margin: 0; color: var(--muted); font-size: 12px; }
-.pdf-reader-heading-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.pdf-reader-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 11px 14px; margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
-.pdf-page-controls, .pdf-zoom-controls { display: flex; align-items: center; gap: 5px; }
-.pdf-page-input { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
-.pdf-page-input input { width: 62px; padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-2); color: var(--heading); text-align: center; direction: ltr; }
-.pdf-zoom-controls > span { min-width: 43px; color: var(--heading); font-size: 11px; text-align: center; }
-.pdf-zoom-controls .text-button { margin-inline-start: 5px; }
-.pdf-reader-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 255px; gap: 18px; align-items: start; }
-.pdf-canvas-frame { position: relative; min-height: 540px; display: flex; align-items: flex-start; justify-content: center; padding: 25px; overflow: hidden; background: #eee5d7; border: 1px solid var(--line-strong); border-radius: 17px; box-shadow: inset 0 0 45px rgba(91, 76, 57, .06); }
-.pdf-canvas { display: block; max-width: 100%; height: auto; background: #fffdf8; box-shadow: 0 8px 25px rgba(91, 76, 57, .18); }
-.pdf-canvas-hidden { visibility: hidden; }
-.pdf-state { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 25px; background: #eee5d7; color: var(--heading); text-align: center; }
-.pdf-state strong { font-size: 15px; }
-.pdf-state span, .pdf-state p { max-width: 390px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-.pdf-state-error { color: var(--danger); }
-.pdf-state-error .button { margin-top: 8px; }
-.pdf-rendering-note { position: absolute; z-index: 3; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 8px; background: var(--heading); color: #fffaf0; font-size: 10px; white-space: nowrap; }
-.pdf-reader-aside { display: flex; flex-direction: column; gap: 12px; }
-.pdf-aside-card { display: flex; align-items: flex-start; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--gold-dark); }
-.pdf-aside-card > svg { flex: none; margin-top: 2px; }
-.pdf-aside-card strong { display: block; color: var(--heading); font-size: 12px; }
-.pdf-aside-card p { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
-.pdf-aside-card a { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; color: var(--green-2); font-size: 10px; }
-.pdf-aside-meta { display: grid; grid-template-columns: 1fr auto; gap: 7px; padding: 15px 16px; background: var(--surface-2); border-radius: 13px; color: var(--muted); font-size: 10px; }
-.pdf-aside-meta strong { color: var(--heading); font-size: 11px; }
-.pdf-reader-bottom-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 11px; }
 .verified-source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .verified-source-grid > div { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
 .verified-source-grid svg { color: var(--gold-dark); margin-bottom: 9px; }
@@ -354,15 +277,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .brand-type .brand-wordmark { font-size: 30px; }
   .topbar, .main-content { padding-inline: 27px; }
   .hero-copy { max-width: 760px; }
-  .featured-books-grid, .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pdf-reader-workspace { grid-template-columns: minmax(0, 1fr) 225px; }
 }
 @media (max-width: 1000px) {
   .home-grid { grid-template-columns: 1fr; }
   .hero-copy { max-width: 760px; }
-  .pdf-reader-workspace { grid-template-columns: 1fr; }
-  .pdf-reader-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pdf-aside-meta { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
   .app-shell { display: block; }
@@ -372,8 +290,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .search-trigger { min-width: 160px; }
   .hero-card { min-height: 300px; padding: 34px; }
   .hero-copy { max-width: 100%; }
-  .featured-books-grid, .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pdf-canvas-frame { min-height: 450px; padding: 18px; }
   .audio-player { bottom: 82px; }
 }
 @media (max-width: 650px) {
@@ -389,34 +305,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-copy > p { max-width: 290px; font-size: 11px; }
   .hero-actions { gap: 8px; }
   .hero-actions .button { font-size: 11px; }
-  .featured-books-grid, .library-grid { gap: 12px; }
-  .book-cover-button { padding: 13px 13px 0; }
-  .library-book-card .book-cover { max-width: 130px; }
-  .library-book-info { padding: 12px; }
-  .library-book-title h2 { font-size: 13px; }
-  .library-book-description { font-size: 10px; }
-  .library-book-actions .text-button { font-size: 10px; gap: 3px; }
-  .library-stats { gap: 16px; padding: 15px; }
-  .pdf-reader-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .pdf-reader-heading h1 { font-size: 27px; }
-  .pdf-reader-heading-actions { width: 100%; }
-  .pdf-reader-heading-actions .button { flex: 1; padding-inline: 9px; font-size: 10px; }
-  .pdf-reader-toolbar { align-items: flex-start; flex-direction: column; gap: 9px; padding: 10px; }
-  .pdf-page-controls, .pdf-zoom-controls { width: 100%; justify-content: space-between; }
-  .pdf-page-input { flex: 1; justify-content: center; }
-  .pdf-canvas-frame { min-height: 390px; padding: 10px; border-radius: 13px; }
-  .pdf-reader-aside { display: flex; }
-  .pdf-reader-bottom-nav .button { padding-inline: 10px; font-size: 10px; }
   .verified-source-grid { grid-template-columns: 1fr; }
-  .pdf-reader-topline { margin-bottom: 15px; }
   .audio-player-main { padding: 10px; }
   .audio-player-secondary { flex-wrap: wrap; }
   .footer-brand { width: 100%; justify-content: center; }
 }
 @media (max-width: 380px) {
-  .featured-books-grid, .library-grid { gap: 8px; }
-  .library-book-actions .text-button { font-size: 9px; }
-  .pdf-page-input > span:first-child { display: none; }
   .brand-compact-wordmark { font-size: 18px; }
 }
 .source-terms-link { margin-top: 7px; }
@@ -442,9 +336,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Page and juz views use the same ayah actions as surah mode. Keep the
    mushaf compact on pointer devices, but never hide the controls on touch. */
 .mushaf-verse-unit .verse-actions { display: inline-flex; opacity: 0; vertical-align: middle; margin-inline-start: 4px; }
-.mushaf-verse-unit:hover .verse-actions,
-.mushaf-verse-unit:focus-within .verse-actions,
-.mushaf-verse-unit.verse-current .verse-actions { opacity: 1; }
+.mushaf-verse-unit:hover .verse-actions, .mushaf-verse-unit:focus-within .verse-actions, .mushaf-verse-unit.verse-current .verse-actions { opacity: 1; }
 .ayah-audio-toggle.active { color: var(--gold-dark); background: var(--gold-2); }
 .install-guide { margin-top: 13px; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface-2); color: var(--text); font-size: 11px; line-height: 1.8; }
 .install-guide strong { color: var(--heading); }
@@ -475,10 +367,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .hero-title[lang='ar'] { font-family: 'Amiri Quran', serif; font-weight: 400; letter-spacing: 0; }
 .hero-title[lang='en'] { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif; font-weight: 700; }
-html[lang='en'] .surah-header h2,
-html[lang='en'] .mushaf-surah-title h2,
-html[lang='en'] .pdf-reader-heading h1,
-html[lang='en'] .book-cover strong { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif; font-weight: 700; }
+html[lang='en'] .surah-header h2, html[lang='en'] .mushaf-surah-title h2 { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif; font-weight: 700; }
 .dhikr-translation { margin: -7px 0 15px; color: var(--muted); font-size: 12px; line-height: 1.75; text-align: start; }
 .official-index-grid button small { display: block; width: 100%; color: var(--muted); font-size: 9px; line-height: 1.5; text-align: start; }
 .official-index-grid .official-index-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; }

@@ -7,28 +7,6 @@ export function surahName(surah, lang = 'ar') {
   return String(surah.name || surah.surahName || '').replace(/^سُورَةُ\s*/, '');
 }
 
-export function bookTitle(book, lang = 'ar') {
-  return lang === 'en' ? book?.titleEn || book?.titleAr || '' : book?.titleAr || book?.titleEn || '';
-}
-
-export function bookAuthor(book, lang = 'ar') {
-  return lang === 'en' ? book?.authorEn || book?.authorAr || '' : book?.authorAr || book?.authorEn || '';
-}
-
-const bookEditions = {
-  'risalat-al-tawhid': { en: 'First edition · 1315 AH · 1897 CE', format: 'Scanned PDF · 144 pages' },
-  'hadhihi-risalat-al-tawhid': { en: '1332 AH edition · 1914 CE', format: 'Scanned PDF · 66 pages' },
-  'thabat-al-iman': { en: '1329 AH edition · approximately 1911 CE', format: 'Scanned PDF · 282 pages' },
-};
-
-export function bookEdition(book, lang = 'ar') {
-  return lang === 'en' ? bookEditions[book?.id]?.en || book?.edition || '' : book?.edition || '';
-}
-
-export function bookFormat(book, lang = 'ar') {
-  return lang === 'en' ? bookEditions[book?.id]?.format || 'Scanned PDF' : book?.format || '';
-}
-
 export function tafsirName(book, lang = 'ar') {
   return lang === 'en' ? book?.en || book?.ar || '' : book?.ar || book?.en || '';
 }
@@ -82,28 +60,13 @@ export function traditionName(tradition, lang = 'ar') {
   return lang === 'en' ? traditions[tradition] || tradition || '' : tradition || '';
 }
 
-const categoryNames = {
-  all: { ar: 'كل الكتب', en: 'All books' },
-  aqeedah: { ar: 'العقيدة والتوحيد', en: 'Aqeedah & Tawheed' },
-  tafsir: { ar: 'التفسير وعلوم القرآن', en: 'Tafsir & Qur’anic sciences' },
-};
-
-export function categoryName(category, lang = 'ar') {
-  const item = typeof category === 'object' ? category : categoryNames[category];
-  return lang === 'en' ? item?.en || category || '' : item?.ar || category || '';
-}
-
-export function historyTitle(item, lang = 'ar', { quranMeta, books: libraryBooks } = {}) {
+export function historyTitle(item, lang = 'ar', { quranMeta } = {}) {
   if (!item) return '';
   if (item.type === 'quran') {
     const [surahNumber, ayahNumber] = String(item.id || '').split(':');
     const surah = quranMeta?.surahs?.[Number(surahNumber) - 1];
     if (lang === 'en') return `Surah ${surah?.englishName || surahNumber} · Ayah ${ayahNumber}`;
     return `سورة ${surah ? surah.name.replace(/^سُورَةُ\s*/, '') : surahNumber} · الآية ${ayahNumber}`;
-  }
-  if (item.type === 'book' || item.type === 'books') {
-    const book = libraryBooks?.find((entry) => entry.id === item.id);
-    if (book) return bookTitle(book, lang);
   }
   return item.title || '';
 }

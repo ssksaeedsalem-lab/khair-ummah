@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Home, BookOpen, LibraryBig, MessageSquareText, Sparkles, UsersRound,
+  Home, BookOpen, Clock3, MessageSquareText, Sparkles, UsersRound,
   Bookmark, ShieldCheck, Settings, Search, Moon, Sun, Globe2, Menu, X,
   Headphones, ScrollText, ChevronLeft, ChevronRight,
 } from 'lucide-react';
@@ -15,7 +15,7 @@ const navItems = [
   { id: 'tafsir', icon: ScrollText, key: 'tafsir' },
   { id: 'hadith', icon: MessageSquareText, key: 'hadith' },
   { id: 'adhkar', icon: Sparkles, key: 'adhkar' },
-  { id: 'library', icon: LibraryBig, key: 'library' },
+  { id: 'prayer', icon: Clock3, key: 'prayer' },
   { id: 'scholars', icon: UsersRound, key: 'scholars' },
 ];
 
@@ -59,7 +59,7 @@ export default function Layout({ children }) {
     <div className="app-shell">
       <aside className="sidebar" aria-label={settings.lang === 'ar' ? 'التنقل الجانبي' : 'Sidebar'}>
         <button type="button" className="brand-button" onClick={() => go('home')}><Logo /></button>
-        <div className="sidebar-label">{settings.lang === 'ar' ? 'المكتبة' : 'LIBRARY'}</div>
+        <div className="sidebar-label">{settings.lang === 'ar' ? 'العبادات' : 'WORSHIP'}</div>
         <nav className="sidebar-nav" aria-label={settings.lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>{navItems.map((item) => navLink(item))}</nav>
         <div className="sidebar-label sidebar-label-secondary">{settings.lang === 'ar' ? 'مساحتك' : 'YOUR SPACE'}</div>
         <nav className="sidebar-nav" aria-label={settings.lang === 'ar' ? 'مساحتك' : 'Your space'}>{secondaryItems.map((item) => navLink(item))}</nav>

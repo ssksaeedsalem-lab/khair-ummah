@@ -57,7 +57,7 @@ test('reciter catalogue uses the verified permanent MP3Quran codes', () => {
 });
 
 test('source registry includes bilingual use and rights disclosures', () => {
-  assert.equal(sourceRegistry.length, 14);
+  assert.equal(sourceRegistry.length, 12);
   for (const source of sourceRegistry) {
     assert.ok(source.useEn, `${source.id} is missing English use disclosure`);
     assert.ok(source.licenseEn, `${source.id} is missing English rights disclosure`);
@@ -71,7 +71,7 @@ test('English source disclosures render without Arabic fallback', async ({ page 
   await page.goto('/#/settings');
   await page.locator('.language-options').getByRole('button', { name: /English/ }).click();
   await page.goto('/#/sources');
-  await expect(page.locator('.source-registry-card')).toHaveCount(14);
+  await expect(page.locator('.source-registry-card')).toHaveCount(12);
   await expect(page.locator('.source-registry-card').first()).toContainText('Bundled Uthmani text');
   const arabicFallbacks = await page.locator('.source-registry-card').evaluateAll((cards) => cards
     .map((card) => card.textContent)
@@ -116,7 +116,7 @@ test('all primary routes render without JavaScript errors or horizontal overflow
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('https://**/*', (route) => route.abort());
-  const routes = ['home', 'quran', 'quran/2/255', 'quran/page/1', 'quran/juz/1', 'tafsir/1/1', 'hadith', 'hadith/bukhari/1', 'hadith/riyad/1', 'adhkar/morning', 'adhkar/general', 'library', 'scholars', 'bookmarks', 'sources', 'settings', 'search'];
+  const routes = ['home', 'quran', 'quran/2/255', 'quran/page/1', 'quran/juz/1', 'tafsir/1/1', 'hadith', 'hadith/bukhari/1', 'hadith/riyad/1', 'adhkar/morning', 'adhkar/general', 'prayer', 'scholars', 'bookmarks', 'sources', 'settings', 'search'];
   for (const route of routes) {
     await page.goto(`/#/${route}`);
     await page.waitForTimeout(250);
@@ -241,33 +241,6 @@ test('theme and interface language preferences persist', async ({ page }) => {
   await page.locator('.language-options').getByRole('button', { name: /English/ }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('jami-settings-v1')).lang)).toBe('en');
-});
-
-test('PDF reader loads each local edition and resets page state when switching books', async ({ page }) => {
-  // These are four real scanned PDFs, including a 13 MB edition. Allow enough
-  // time for PDF.js workers to load and render all four in constrained CI.
-  test.setTimeout(300_000);
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  const openBook = async (id, title, pages) => {
-    await page.goto(`/#/library/${id}/read`, { waitUntil: 'domcontentloaded' });
-    await expect.poll(() => page.evaluate(({ title: expectedTitle, pages: expectedPages }) => {
-      const canvas = document.querySelector('canvas');
-      const input = document.querySelector('.pdf-page-input input');
-      return document.querySelector('h1')?.textContent === expectedTitle
-        && canvas?.width > 1
-        && !canvas.classList.contains('pdf-canvas-hidden')
-        && !document.querySelector('.pdf-rendering-note')
-        && !document.querySelector('.pdf-state')
-        && input?.value === '1'
-        && document.querySelector('.pdf-page-input')?.textContent.includes(`/ ${expectedPages}`);
-    }, { title, pages }), { timeout: 90_000 }).toBe(true);
-  };
-  await openBook('risalat-al-tawhid', 'رسالة التوحيد', 144);
-  await openBook('hadhihi-risalat-al-tawhid', 'هذه رسالة في التوحيد والتثليث', 66);
-  await openBook('thabat-al-iman', 'ثبات الإيمان ونصرة القرآن', 282);
-  await openBook('risalat-al-tawhid', 'رسالة التوحيد', 144);
-  expect(errors).toEqual([]);
 });
 
 test('the four requested reciters switch the active ayah recording', async ({ page }) => {

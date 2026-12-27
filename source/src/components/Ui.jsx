@@ -151,24 +151,6 @@ export function AyahNumber({ number, small = false }) {
   return <span className={cx('ayah-number', small && 'ayah-number-small')} aria-label={settings.lang === 'ar' ? `الآية ${number}` : `Ayah ${number}`}>{number}</span>;
 }
 
-export function BookCover({ book, large = false }) {
-  const { settings } = useApp();
-  const isArabic = settings.lang === 'ar';
-  const palette = ['forest', 'olive', 'gold', 'clay', 'night'][book.titleAr.length % 5];
-  if (book.cover) {
-    return <div className={cx('book-cover', 'book-cover-photo', large && 'book-cover-large')} aria-hidden="true"><img src={book.cover} alt="" loading={large ? 'eager' : 'lazy'} decoding="async" /><span className="book-cover-photo-label">PDF</span></div>;
-  }
-  return (
-    <div className={cx('book-cover', `cover-${palette}`, large && 'book-cover-large')} aria-hidden="true">
-      <Pattern />
-      <div className="book-cover-rule" />
-      <strong lang={settings.lang} dir={isArabic ? 'rtl' : 'ltr'}>{isArabic ? book.titleAr : book.titleEn}</strong>
-      <span lang={settings.lang} dir={isArabic ? 'rtl' : 'ltr'}>{isArabic ? book.authorAr : book.authorEn}</span>
-      <div className="book-cover-footer">{isArabic ? 'خير أمة · مكتبة رقمية' : 'Khair Ummah · Digital library'}</div>
-    </div>
-  );
-}
-
 export function BackButton({ onClick, label = 'رجوع' }) {
   const { settings } = useApp();
   const Icon = settings.lang === 'ar' ? ArrowLeft : ArrowRight;

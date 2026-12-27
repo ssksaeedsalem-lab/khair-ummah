@@ -8,11 +8,12 @@ import {
 import { useApp } from '../lib/store';
 import { useRecitationPlayer } from '../lib/useRecitationPlayer';
 import {
-  cx, normalizeArabicCompact, ayahDisplayParts, copyText, shareText, translate,
+  appRouteUrl, cx, normalizeArabicCompact, ayahDisplayParts, copyText, shareText, translate,
 } from '../lib/utils';
 import quranMeta from '../data/quran-meta.json';
 import { reciters } from '../data/library';
 import { surahName } from '../lib/bilingual';
+import ReadingStreak from '../components/ReadingStreak';
 import { AyahContent, Bismillah } from '../components/Ayah';
 import { AyahNumber, Badge, ErrorState, IconButton, Logo, PageHeader } from '../components/Ui';
 
@@ -28,7 +29,7 @@ function withSurah(surah, ayah) {
 
 export default function QuranPage() {
   const {
-    route, navigate, settings, setSettings, lastRead, updateLastRead,
+    route, navigate, settings, setSettings, lastRead, updateLastRead, markQuranReading,
     quranData, loadQuran, toggleBookmark, isBookmarked, notify,
   } = useApp();
   const t = (key) => translate(settings.lang, key);
@@ -50,6 +51,11 @@ export default function QuranPage() {
   const [listOpen, setListOpen] = useState(false);
   const [activeAyah, setActiveAyah] = useState(null);
   const lastReadKey = useRef('');
+
+  useEffect(() => {
+    // Opening any Qur’an reader mode counts as one reading day.
+    markQuranReading();
+  }, [markQuranReading, route]);
 
   useEffect(() => {
     let alive = true;
@@ -138,7 +144,7 @@ export default function QuranPage() {
     notify(ok ? t('copied') : t('error'), ok ? 'success' : 'error');
   };
   const shareAyah = async (ayah) => {
-    const result = await shareText(surahName(ayah, settings.lang), ayah.text, `${window.location.origin}/#/quran/${ayah.surahNumber}/${ayah.numberInSurah}`);
+    const result = await shareText(surahName(ayah, settings.lang), ayah.text, appRouteUrl(`quran/${ayah.surahNumber}/${ayah.numberInSurah}`));
     if (result === 'copied') notify(t('copied'));
     if (result === 'error') notify(t('error'), 'error');
   };
@@ -229,6 +235,7 @@ export default function QuranPage() {
   return (
     <div className={cx('quran-page page-enter', playerOpen && 'has-audio-player')}>
       <PageHeader eyebrow={settings.lang === 'ar' ? 'المصحف الشريف · رواية حفص عن عاصم' : 'THE NOBLE QUR’AN · HAFS AN ASIM'} title={t('quran')} description={settings.lang === 'ar' ? 'اقرأ بنص عثماني موثّق، واستمع وتابع موضعك بسهولة.' : 'Read verified Uthmani text, listen, and keep your place.'} actions={<div className="font-controls"><span>{t('fontSize')}</span><IconButton label={settings.lang === 'ar' ? 'أ صغر' : 'Decrease font size'} onClick={() => setSettings((current) => ({ ...current, fontSize: clamp(current.fontSize - 2, 22, 48) }))}><Minus size={16} /></IconButton><strong>{settings.fontSize}</strong><IconButton label={settings.lang === 'ar' ? 'أ كبر' : 'Increase font size'} onClick={() => setSettings((current) => ({ ...current, fontSize: clamp(current.fontSize + 2, 22, 48) }))}><Plus size={16} /></IconButton></div>} />
+      <ReadingStreak compact />
       <div className="quran-source-note"><Badge tone="gold">Tanzil · Uthmani</Badge><span>{settings.lang === 'ar' ? 'النص محفوظ حرفيًا — Basmalah يفصل للعرض فقط' : 'Source text preserved verbatim; Basmalah is split for display only.'}</span><button type="button" onClick={() => navigate('sources')}>{t('sources')}<ExternalLink size={13} /></button></div>
 
       <div className="quran-toolbar">

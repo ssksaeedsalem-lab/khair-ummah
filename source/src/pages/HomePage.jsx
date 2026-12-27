@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, Headphones, Sparkles, Sun, Moon,
-  ScrollText, LibraryBig, UsersRound, Bookmark, Clock3, Play, Search,
+  ScrollText, UsersRound, Bookmark, Clock3, Play, Search,
   ShieldCheck, ChevronLeft, ChevronRight, Plus, MessageSquareText,
 } from 'lucide-react';
 import { useApp } from '../lib/store';
@@ -10,10 +10,11 @@ import { collectionName, historyTitle, surahName, traditionName } from '../lib/b
 import quranMeta from '../data/quran-meta.json';
 import hadithSeed from '../data/hadith-seed.json';
 import adhkarSeed from '../data/adhkar-seed.json';
-import { books, scholars } from '../data/library';
+import { scholars } from '../data/library';
 import { AyahContent } from '../components/Ayah';
-import { Badge, BookCover, SectionHeader } from '../components/Ui';
+import { Badge, SectionHeader } from '../components/Ui';
 import ScholarIllustration from '../components/ScholarIllustration';
+import ReadingStreak from '../components/ReadingStreak';
 
 export default function HomePage() {
   const { settings, navigate, lastRead, updateLastRead, bookmarks, toggleBookmark, isBookmarked, counters, history } = useApp();
@@ -32,7 +33,6 @@ export default function HomePage() {
   const morningItems = adhkarSeed.items.filter((item) => item.categoryId === 'morning' || item.categoryId === 'both');
   const eveningItems = adhkarSeed.items.filter((item) => item.categoryId === 'evening' || item.categoryId === 'both');
   const progress = (items) => items.length ? Math.round(items.filter((item) => (counters[item.id] || 0) >= item.repeat).length / items.length * 100) : 0;
-  const featuredBooks = books.filter((book) => book.featured).slice(0, 4);
   const recent = history.slice(0, 3);
 
   const openQuran = (surah = lastRead.surah || 1, ayah = lastRead.ayah || 1) => navigate(`quran/${surah}/${ayah}`);
@@ -58,6 +58,8 @@ export default function HomePage() {
           <div className="hero-meta"><span>114 {settings.lang === 'ar' ? 'سورة' : 'surahs'}</span><i /><span>6,236 {settings.lang === 'ar' ? 'آية' : 'ayahs'}</span><i /><span>30 {settings.lang === 'ar' ? 'جزءًا' : 'juz'}</span></div>
         </div>
       </section>
+
+      <ReadingStreak />
 
       <form className="home-search" onSubmit={submitSearch}>
         <Search size={20} />
@@ -86,8 +88,8 @@ export default function HomePage() {
             {[
               { id: 'tafsir', icon: ScrollText, title: t('tafsir'), text: settings.lang === 'ar' ? 'قارن شروحات المفسرين' : 'Compare classical explanations', tone: 'olive' },
               { id: 'hadith', icon: MessageSquareText, title: t('hadith'), text: settings.lang === 'ar' ? 'ابحث في المجموعات الأصلية' : 'Search the original collections', tone: 'gold' },
-              { id: 'library', icon: LibraryBig, title: t('library'), text: settings.lang === 'ar' ? 'مراجع ومصنفات مختارة' : 'Curated classical references', tone: 'clay' },
-              { id: 'scholars', icon: UsersRound, title: t('scholars'), text: settings.lang === 'ar' ? 'تعرّف على العلماء ومصنفاتهم' : 'Explore scholars and their works', tone: 'night' },
+              { id: 'prayer', icon: Clock3, title: t('prayerTimes'), text: settings.lang === 'ar' ? 'مواقيت الصلاة حسب موقعك' : 'Prayer times based on your location', tone: 'clay' },
+              { id: 'scholars', icon: UsersRound, title: t('scholars'), text: settings.lang === 'ar' ? 'تعرّف على العلماء ومصادرهم' : 'Explore scholars and their sources', tone: 'night' },
             ].map((item) => { const Icon = item.icon; return <button type="button" className="quick-access-card" key={item.id} onClick={() => navigate(item.id)}><span className={`quick-icon quick-${item.tone}`}><Icon size={21} /></span><span><strong>{item.title}</strong><small>{item.text}</small></span><Chevron size={16} /></button>; })}
           </div>
         </section>
@@ -108,17 +110,12 @@ export default function HomePage() {
         </aside>
       </div>
 
-      <section className="home-section">
-        <SectionHeader title={t('featuredBooks')} subtitle={settings.lang === 'ar' ? 'من التراث العلمي إلى المراجع المعاصرة' : 'From classical heritage to contemporary references'} action={t('viewAll')} onAction={() => navigate('library')} />
-        <div className="featured-books-grid">{featuredBooks.map((book) => <button type="button" className="featured-book" key={book.id} onClick={() => navigate(`library/${book.id}`)}><BookCover book={book} /><span className="featured-book-info"><strong>{settings.lang === 'ar' ? book.titleAr : book.titleEn}</strong><small>{settings.lang === 'ar' ? book.authorAr : book.authorEn}</small><span>{t('read')}<Arrow size={14} /></span></span></button>)}</div>
-      </section>
-
       <section className="home-section scholars-home-section">
         <SectionHeader title={t('featuredScholars')} action={t('viewAll')} onAction={() => navigate('scholars')} />
         <div className="scholars-strip">{scholars.slice(0, 5).map((scholar, index) => <button type="button" className="scholar-chip" key={scholar.id} onClick={() => navigate('scholars')}><ScholarIllustration scholar={scholar} className="scholar-avatar" /><span><strong>{settings.lang === 'ar' ? scholar.ar : scholar.en}</strong><small>{traditionName(scholar.tradition, settings.lang)}</small></span></button>)}</div>
       </section>
 
-      {recent.length > 0 && <section className="home-section recent-section"><SectionHeader title={t('recentlyRead')} /><div className="recent-list">{recent.map((item) => <button type="button" key={`${item.type}-${item.id}`} onClick={() => navigate(item.route)}><Clock3 size={17} /><span><strong>{historyTitle(item, settings.lang, { quranMeta, books })}</strong><small>{item.type === 'quran' ? t('quran') : t('library')}</small></span><Chevron size={16} /></button>)}</div></section>}
+      {recent.length > 0 && <section className="home-section recent-section"><SectionHeader title={t('recentlyRead')} /><div className="recent-list">{recent.map((item) => <button type="button" key={`${item.type}-${item.id}`} onClick={() => navigate(item.route)}><Clock3 size={17} /><span><strong>{historyTitle(item, settings.lang, { quranMeta })}</strong><small>{item.type === 'quran' ? t('quran') : item.type === 'hadith' ? t('hadith') : item.type === 'adhkar' ? t('adhkar') : item.type === 'tafsir' ? t('tafsir') : t('recentlyRead')}</small></span><Chevron size={16} /></button>)}</div></section>}
     </div>
   );
 }
