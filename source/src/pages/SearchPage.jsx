@@ -4,6 +4,7 @@ import { useApp } from '../lib/store';
 import { cx, normalizeArabicCompact, translate } from '../lib/utils';
 import hadithSeed from '../data/hadith-seed.json';
 import adhkarSeed from '../data/adhkar-seed.json';
+import { multipliedItems, multipliedTitle } from '../lib/multiplied';
 import { tafsirs } from '../data/library';
 import { collectionName, surahName, tafsirAuthor, tafsirName } from '../lib/bilingual';
 import { Badge, EmptyState, PageHeader } from '../components/Ui';
@@ -61,6 +62,9 @@ export default function SearchPage({ modal = false, onClose }) {
         hadithResultCount += 1;
       }
     }));
+    multipliedItems.forEach((item) => {
+      if (entries.filter((entry) => entry.type === 'adhkar').length < 25 && normalizeArabicCompact(`${item.text} ${item.translation} ${item.countAr} ${item.countEn} ${item.sourceAr} ${item.sourceEn} ${multipliedTitle(item, settings.lang)}`).includes(normalized)) entries.push({ type: 'adhkar', id: item.id, title: multipliedTitle(item, settings.lang), text: settings.lang === 'ar' ? `${item.text} — ${item.translation}` : `${item.translation} — ${item.text}`, route: 'adhkar/multiplied', rtl: settings.lang === 'ar', source: settings.lang === 'ar' ? item.sourceAr : item.sourceEn });
+    });
     [...adhkarSeed.items, ...Object.values(adhkarData).flatMap((category) => category.items)].forEach((item) => {
       if (entries.filter((entry) => entry.type === 'adhkar').length < 25 && normalizeArabicCompact(`${item.text} ${item.source || ''}`).includes(normalized)) entries.push({ type: 'adhkar', id: item.id, title: item.categoryTitle || item.source || (settings.lang === 'ar' ? 'ذكر' : 'Dhikr'), text: item.text, route: item.official ? `adhkar/official/${item.categoryId}` : `adhkar/${item.categoryId === 'both' ? 'morning' : item.categoryId}`, rtl: true });
     });

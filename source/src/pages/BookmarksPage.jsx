@@ -5,6 +5,7 @@ import { cx, normalizeArabicCompact, translate } from '../lib/utils';
 import quranMeta from '../data/quran-meta.json';
 import hadithSeed from '../data/hadith-seed.json';
 import adhkarSeed from '../data/adhkar-seed.json';
+import { multipliedItems, multipliedTitle } from '../lib/multiplied';
 import { tafsirs } from '../data/library';
 import { collectionName, historyTitle, surahName, tafsirName } from '../lib/bilingual';
 import { Badge, EmptyState, PageHeader } from '../components/Ui';
@@ -43,8 +44,9 @@ export default function BookmarksPage() {
       result.push({ type: 'hadith', id, title: `${collection ? collectionName(collection, settings.lang) : collectionId} · ${t('hadithNumber')} ${number}`, text: hadith?.text || id, route: `hadith/${collectionId}/${number}`, icon: MessageSquareText });
     });
     (bookmarks.adhkar || []).forEach((id) => {
+      const multiplied = multipliedItems.find((row) => row.id === id);
       const item = adhkarSeed.items.find((row) => row.id === id) || Object.values(adhkarData).flatMap((category) => category.items).find((row) => row.id === id);
-      result.push({ type: 'adhkar', id, title: item?.categoryTitle || item?.source?.split('—')[1] || (settings.lang === 'ar' ? 'ذكر محفوظ' : 'Saved dhikr'), text: item?.text || id, route: item?.official ? `adhkar/official/${item.categoryId}` : item?.categoryId ? `adhkar/${item.categoryId === 'both' ? 'morning' : item.categoryId}` : 'adhkar/morning', icon: Sparkles });
+      result.push({ type: 'adhkar', id, title: multiplied ? multipliedTitle(multiplied, settings.lang) : item?.categoryTitle || item?.source?.split('—')[1] || (settings.lang === 'ar' ? 'ذكر محفوظ' : 'Saved dhikr'), text: multiplied ? (settings.lang === 'ar' ? `${multiplied.text} — ${multiplied.translation}` : `${multiplied.translation} — ${multiplied.text}`) : item?.text || id, route: multiplied ? 'adhkar/multiplied' : item?.official ? `adhkar/official/${item.categoryId}` : item?.categoryId ? `adhkar/${item.categoryId === 'both' ? 'morning' : item.categoryId}` : 'adhkar/morning', icon: Sparkles });
     });
     (bookmarks.tafsir || []).forEach((id) => {
       const [bookId, surah, ayah] = id.split(':');

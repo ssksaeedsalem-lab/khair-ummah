@@ -8,6 +8,7 @@ import QuranPage from './pages/QuranPage';
 import TafsirPage from './pages/TafsirPage';
 import HadithPage from './pages/HadithPage';
 import AdhkarPage from './pages/AdhkarPage';
+import MultipliedAdhkarPage from './pages/MultipliedAdhkarPage';
 import PrayerTimesPage from './pages/PrayerTimesPage';
 import ScholarsPage from './pages/ScholarsPage';
 import BookmarksPage from './pages/BookmarksPage';
@@ -25,7 +26,7 @@ export default function App() {
   const root = route.split('/')[0] || 'home';
   const pages = {
     home: <HomePage />, quran: <QuranPage />, tafsir: <TafsirPage />, hadith: <HadithPage />,
-    adhkar: <AdhkarPage />, prayer: <PrayerTimesPage />, scholars: <ScholarsPage />,
+    adhkar: route.split('/')[1] === 'multiplied' ? <MultipliedAdhkarPage /> : <AdhkarPage />, prayer: <PrayerTimesPage />, scholars: <ScholarsPage />,
     bookmarks: <BookmarksPage />, sources: <SourcesPage />, settings: <SettingsPage />,
     search: <SearchPage />,
   };

@@ -1,0 +1,270 @@
+{
+  "noticeAr": "نعرض هنا صيغًا وردت في أحاديث صحيحة أو بحكم مبيّن، مع فصل الصيغ الإضافية. لا ننسب عددًا أو فضلًا لا يذكر في النص. الفضل المرتبط بالصيغة الكاملة بعد الصلاة يعود إلى الصيغة كاملة.",
+  "noticeEn": "We include formulas reported in authentic hadiths or with a stated grade, while keeping additional formulas separate. We do not attach a count or virtue absent from the text. The virtue after prayer belongs to the complete formula.",
+  "categories": [
+    {
+      "id": "tasbih",
+      "ar": "التسبيح",
+      "en": "Tasbih",
+      "descriptionAr": "التسبيح بلفظ وارد ومعدّ حسب الحديث.",
+      "descriptionEn": "Tasbih with the wording and count reported in the hadith.",
+      "entries": [
+        {
+          "id": "tasbih-100",
+          "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "translation": "Glory be to Allah and praise is due to Him.",
+          "countAr": "مائة مرة في اليوم",
+          "countEn": "100 times a day",
+          "repeat": 100,
+          "sourceAr": "صحيح البخاري 6405، وصحيح مسلم 2691",
+          "sourceEn": "Sahih al-Bukhari 6405; Sahih Muslim 2691",
+          "authenticityAr": "صحيح — في مجموعتي البخاري ومسلم",
+          "authenticityEn": "Authentic — in both authentic collections",
+          "virtueAr": "حُطَّت خطاياه، وإن كانت مثل زبد البحر.",
+          "virtueEn": "His sins are blotted out, even if they are like the foam of the sea.",
+          "url": "https://sunnah.com/bukhari:6405",
+          "secondaryUrl": "https://sunnah.com/muslim:2691"
+        },
+        {
+          "id": "tasbih-multiplied",
+          "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
+          "translation": "Glory be to Allah and praise is due to Him by the number of His creation, His pleasure, the weight of His Throne, and the ink of His words.",
+          "countAr": "ثلاث مرات",
+          "countEn": "Three times",
+          "repeat": 3,
+          "sourceAr": "صحيح مسلم 2726 أ — عن جويرية رضي الله عنها",
+          "sourceEn": "Sahih Muslim 2726a — narrated by Juwayriyah",
+          "authenticityAr": "صحيح — في صحيح مسلم",
+          "authenticityEn": "Authentic — in Sahih Muslim",
+          "virtueAr": "لو وُزنت بما قلته منذ اليوم لو زنتهن.",
+          "virtueEn": "If weighed against what she had said since morning, these words would outweigh it.",
+          "url": "https://sunnah.com/muslim:2726a"
+        },
+        {
+          "id": "tasbih-after-prayer",
+          "text": "سُبْحَانَ اللَّهِ",
+          "translation": "Glory be to Allah.",
+          "countAr": "ثلاثًا وثلاثين بعد كل صلاة",
+          "countEn": "33 times after each prayer",
+          "repeat": 33,
+          "sourceAr": "صحيح مسلم 597 أ",
+          "sourceEn": "Sahih Muslim 597a",
+          "authenticityAr": "صحيح — في صحيح مسلم",
+          "authenticityEn": "Authentic — in Sahih Muslim",
+          "virtueAr": "ضمن الصيغة الكاملة بعد الصلاة: غُفرت خطاياه، وإن كانت مثل زبد البحر.",
+          "virtueEn": "As part of the complete after-prayer formula, his sins are forgiven even if they are like the foam of the sea.",
+          "url": "https://sunnah.com/muslim:597a"
+        }
+      ]
+    },
+    {
+      "id": "tawhid",
+      "ar": "التوحيد",
+      "en": "Tawhid",
+      "descriptionAr": "التهليل بلفظه كاملًا، مع صيغة إتمام المائة بعد الصلاة.",
+      "descriptionEn": "The complete tahlil wording and the completion of one hundred after prayer.",
+      "entries": [
+        {
+          "id": "tawhid-100",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ، وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translation": "There is no god but Allah, alone, without partner. To Him belongs sovereignty and praise, and He is able to do all things.",
+          "countAr": "مائة مرة في اليوم",
+          "countEn": "100 times a day",
+          "repeat": 100,
+          "sourceAr": "صحيح البخاري 6403، وصحيح مسلم 2691 — عن أبي هريرة",
+          "sourceEn": "Sahih al-Bukhari 6403; Sahih Muslim 2691 — narrated by Abu Hurairah",
+          "authenticityAr": "صحيح — في مجموعتي البخاري ومسلم",
+          "authenticityEn": "Authentic — in both authentic collections",
+          "virtueAr": "عدل عشر رقاب، ومائة حسنة، ومُحيت عنه مائة سيئة، وكان حرزًا من الشيطان يومه حتى يمسي، ولم يأت أحد بأفضل مما جاء به إلا من عمل أكثر.",
+          "virtueEn": "The reward is like freeing ten slaves, one hundred good deeds are recorded, one hundred sins are blotted out, and it is a shield from Satan that day until evening; no one does better except one who does more.",
+          "url": "https://sunnah.com/bukhari:6403",
+          "secondaryUrl": "https://sunnah.com/muslim:2691"
+        },
+        {
+          "id": "tawhid-completion",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translation": "There is no god but Allah, alone, without partner. To Him belongs sovereignty and praise, and He is able to do all things.",
+          "countAr": "مرة واحدة لإتمام المائة بعد الصلاة، بعد التسع وتسعين",
+          "countEn": "Once to complete one hundred after prayer, after ninety-nine",
+          "repeat": 1,
+          "sourceAr": "صحيح مسلم 597 أ",
+          "sourceEn": "Sahih Muslim 597a",
+          "authenticityAr": "صحيح — في صحيح مسلم",
+          "authenticityEn": "Authentic — in Sahih Muslim",
+          "virtueAr": "غُفرت خطاياه، وإن كانت مثل زبد البحر، ضمن الصيغة الكاملة بعد الصلاة.",
+          "virtueEn": "His sins are forgiven, even if like the foam of the sea, as part of the complete formula after prayer.",
+          "url": "https://sunnah.com/muslim:597a"
+        }
+      ]
+    },
+    {
+      "id": "tahmid",
+      "ar": "التحميد",
+      "en": "Tahmid",
+      "descriptionAr": "الحمد لله ضمن الصيغة الواردة بعد الصلاة.",
+      "descriptionEn": "Praising Allah within the formula reported after prayer.",
+      "entries": [
+        {
+          "id": "tahmid-after-prayer",
+          "text": "الْحَمْدُ لِلَّهِ",
+          "translation": "All praise is due to Allah.",
+          "countAr": "ثلاثًا وثلاثين بعد كل صلاة",
+          "countEn": "33 times after each prayer",
+          "repeat": 33,
+          "sourceAr": "صحيح مسلم 597 أ",
+          "sourceEn": "Sahih Muslim 597a",
+          "authenticityAr": "صحيح — في صحيح مسلم",
+          "authenticityEn": "Authentic — in Sahih Muslim",
+          "virtueAr": "لا يُذكر فضل خاص لهذا اللفظ منفردًا في هذه الرواية؛ الفضل المذكور للتوالي الكامل بعد الصلاة.",
+          "virtueEn": "No specific virtue is stated for this phrase alone in this narration; the stated virtue belongs to the complete after-prayer sequence.",
+          "url": "https://sunnah.com/muslim:597a"
+        }
+      ]
+    },
+    {
+      "id": "takbir",
+      "ar": "التكبير",
+      "en": "Takbir",
+      "descriptionAr": "التكبير ضمن الصيغة الواردة بعد الصلاة.",
+      "descriptionEn": "Glorifying Allah within the formula reported after prayer.",
+      "entries": [
+        {
+          "id": "takbir-after-prayer",
+          "text": "اللَّهُ أَكْبَرُ",
+          "translation": "Allah is the Greatest.",
+          "countAr": "ثلاثًا وثلاثين بعد كل صلاة",
+          "countEn": "33 times after each prayer",
+          "repeat": 33,
+          "sourceAr": "صحيح مسلم 597 أ",
+          "sourceEn": "Sahih Muslim 597a",
+          "authenticityAr": "صحيح — في صحيح مسلم",
+          "authenticityEn": "Authentic — in Sahih Muslim",
+          "virtueAr": "لا يُذكر فضل خاص لهذا اللفظ منفردًا في هذه الرواية؛ الفضل المذكور للتوالي الكامل بعد الصلاة.",
+          "virtueEn": "No specific virtue is stated for this phrase alone in this narration; the stated virtue belongs to the complete after-prayer sequence.",
+          "url": "https://sunnah.com/muslim:597a"
+        }
+      ]
+    },
+    {
+      "id": "istighfar",
+      "ar": "الاستغفار",
+      "en": "Istighfar",
+      "descriptionAr": "صيغ الاستغفار الواردة مع عدّدها وحكم كل رواية.",
+      "descriptionEn": "Reported istighfar formulas with their counts and the grade of each narration.",
+      "entries": [
+        {
+          "id": "istighfar-100",
+          "text": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+          "translation": "My Lord, forgive me and accept my repentance. Indeed, You are the Oft-Returning, the Most Merciful.",
+          "countAr": "مائة مرة في المجلس الواحد، بحسب رواية ابن عمر",
+          "countEn": "100 times in one sitting, according to the narration of Ibn Umar",
+          "repeat": 100,
+          "sourceAr": "سنن أبي داود 1516 — صحيح عند الألباني",
+          "sourceEn": "Sunan Abi Dawud 1516 — graded Sahih by al-Albani",
+          "authenticityAr": "صحيح عند الألباني",
+          "authenticityEn": "Sahih according to al-Albani",
+          "virtueAr": "",
+          "virtueEn": "",
+          "url": "https://sunnah.com/abudawud:1516"
+        },
+        {
+          "id": "sayyid-al-istighfar",
+          "text": "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "translation": "O Allah, You are my Lord; there is no god except You. You created me and I am Your servant. I remain upon Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and my sin, so forgive me; none forgives sins except You.",
+          "countAr": "لا عدد محدد في هذه الرواية",
+          "countEn": "No specific count is given in this narration",
+          "repeat": null,
+          "sourceAr": "صحيح البخاري 6306 — سيّد الاستغفار",
+          "sourceEn": "Sahih al-Bukhari 6306 — Sayyid al-Istighfar",
+          "authenticityAr": "صحيح — في صحيح البخاري",
+          "authenticityEn": "Authentic — in Sahih al-Bukhari",
+          "virtueAr": "من قالها من النهار موقنًا بها فمات قبل أن يمسي فهو من أهل الجنة، ومن قالها من الليل وهو موقن بها فمات قبل أن يصبح فهو من أهل الجنة.",
+          "virtueEn": "Whoever says it during the day with certainty and dies before evening will be among the people of Paradise; whoever says it at night with certainty and dies before morning will be among the people of Paradise.",
+          "url": "https://sunnah.com/bukhari:6306"
+        }
+      ]
+    },
+    {
+      "id": "hawqala",
+      "ar": "الحوقلة",
+      "en": "Hawqala",
+      "descriptionAr": "كلمة الحوقلة كما وردت، بلا عدد مختلق.",
+      "descriptionEn": "The hawqala wording as reported, without an invented count.",
+      "entries": [
+        {
+          "id": "hawqala-treasure",
+          "text": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          "translation": "There is no might and no power except with Allah.",
+          "countAr": "لا عدد محدد في هذه الرواية",
+          "countEn": "No specific count is given in this narration",
+          "repeat": null,
+          "sourceAr": "صحيح البخاري 6409 — عن أبي موسى الأشعري",
+          "sourceEn": "Sahih al-Bukhari 6409 — narrated by Abu Musa al-Ash'ari",
+          "authenticityAr": "صحيح — في صحيح البخاري",
+          "authenticityEn": "Authentic — in Sahih al-Bukhari",
+          "virtueAr": "كلمة من كنز الجنة.",
+          "virtueEn": "A word from the treasure of Paradise.",
+          "url": "https://sunnah.com/bukhari:6409"
+        }
+      ]
+    },
+    {
+      "id": "salat",
+      "ar": "الصلاة على النبي ﷺ",
+      "en": "Salat upon the Prophet ﷺ",
+      "descriptionAr": "صيغة إبراهيمية وصيغة الصلاة على النبي ﷺ مع مرجع كل منهما.",
+      "descriptionEn": "The Ibrahimic formula and salat upon the Prophet ﷺ, with a reference for each.",
+      "entries": [
+        {
+          "id": "salat-ibrahim",
+          "text": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+          "translation": "O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious.",
+          "countAr": "لا عدد محدد في هذه الرواية",
+          "countEn": "No specific count is given in this narration",
+          "repeat": null,
+          "sourceAr": "صحيح البخاري 3370 — صيغة الصلاة على النبي ﷺ",
+          "sourceEn": "Sahih al-Bukhari 3370 — formula of salat upon the Prophet ﷺ",
+          "authenticityAr": "صحيح — في صحيح البخاري",
+          "authenticityEn": "Authentic — in Sahih al-Bukhari",
+          "virtueAr": "",
+          "virtueEn": "",
+          "url": "https://sunnah.com/bukhari:3370"
+        },
+        {
+          "id": "salat-ten-blessings",
+          "text": "صَلُّوا عَلَيَّ",
+          "translation": "Send blessings upon me.",
+          "countAr": "لا عدد محدد؛ فضل كل صلاة على النبي ﷺ",
+          "countEn": "No specific count; the virtue applies to each salat upon the Prophet",
+          "repeat": null,
+          "sourceAr": "صحيح مسلم 384 — عن عبد الله بن عمرو بن العاص",
+          "sourceEn": "Sahih Muslim 384 — narrated by Abdullah ibn Amr ibn al-As",
+          "authenticityAr": "صحيح — في صحيح مسلم",
+          "authenticityEn": "Authentic — in Sahih Muslim",
+          "virtueAr": "مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا.",
+          "virtueEn": "Whoever sends one blessing upon me, Allah sends ten blessings upon him for it.",
+          "url": "https://sunnah.com/muslim:384"
+        }
+      ]
+    }
+  ],
+  "additional": {
+    "id": "additional-abu-umamah",
+    "ar": "صيغ إضافية — رواية الترمذي",
+    "en": "Additional formulas — Tirmidhi narration",
+    "text": "سُبْحَانَ اللَّهِ عَدَدَ مَا خَلَقَ فِي السَّمَاءِ وَسُبْحَانَ اللَّهِ عَدَدَ مَا خَلَقَ فِي الْأَرْضِ وَسُبْحَانَ اللَّهِ عَدَدَ مَا بَيْنَ ذَلِكَ وَسُبْحَانَ اللَّهِ عَدَدَ مَا هُوَ خَالِقٌ وَاللَّهُ أَكْبَرُ مِثْلَ ذَلِكَ وَالْحَمْدُ لِلَّهِ مِثْلَ ذَلِكَ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ مِثْلَ ذَلِكَ",
+    "translation": "Glory be to Allah by the number of what He created in the sky, and glory be to Allah by the number of what He created on the earth, and glory be to Allah by the number of what is between them, and glory be to Allah by the number of what He is creating; Allah is the Greatest in a similar number, and all praise is due to Allah in a similar number, and there is no might or power except with Allah in a similar number.",
+    "countAr": "لا عدد محدد في هذه الرواية",
+    "countEn": "No specific count is given in this narration",
+    "sourceAr": "سنن الترمذي 3568 — حكم دار السلام: حسن. وتختلف عن رواية أبي داود 1500 التي ضعّفها الألباني.",
+    "sourceEn": "Sunan al-Tirmidhi 3568 — Hasan according to Darussalam. It differs from Abi Dawud 1500, which al-Albani graded Da'if.",
+    "authenticityAr": "حسن عند دار السلام في رواية الترمذي فقط؛ لا نخلطها بحكم رواية أبي داود.",
+    "authenticityEn": "Hasan according to Darussalam in the Tirmidhi narration only; we do not mix it with the grade of the Abi Dawud route.",
+    "virtueAr": "",
+    "virtueEn": "",
+    "noteAr": "هذه صيغة إضافية بلا عدد أو فضل خاص موثق في النص المعروض. لا نعدّها بديلًا عن الصيغ الصحيحة أعلاه.",
+    "noteEn": "This is an additional formula without a specific count or virtue in the displayed text. It is not presented as a replacement for the authentic formulas above.",
+    "url": "https://sunnah.com/tirmidhi:3568",
+    "secondaryUrl": "https://sunnah.com/abudawud:1500"
+  }
+}

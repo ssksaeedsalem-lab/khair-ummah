@@ -9,7 +9,10 @@ import { useApp } from '../lib/store';
 import { cx, normalizeArabicCompact, copyText, shareText, translate } from '../lib/utils';
 import adhkarSeed from '../data/adhkar-seed.json';
 import officialIndex from '../data/adhkar-official-index.json';
+import multipliedData from '../data/multiplied-adhkar.json';
 import { Badge, EmptyState, ErrorState, IconButton, PageHeader } from '../components/Ui';
+
+const multipliedEntryCount = multipliedData.categories.reduce((total, category) => total + category.entries.length, 0);
 
 const groups = [
   { id: 'morning', ar: 'أذكار الصباح', en: 'Morning Adhkar', icon: Sun, seed: 'morning', descriptionAr: 'من الفجر إلى طلوع الشمس', descriptionEn: 'From Fajr until sunrise' },
@@ -23,6 +26,7 @@ const groups = [
   { id: 'travel', ar: 'أذكار السفر', en: 'Travel Adhkar', icon: Plane, officialIds: [96, 97, 98, 99, 100, 101, 102, 103, 104, 105], descriptionAr: 'الركوب والسفر والعودة', descriptionEn: 'Riding, travelling and returning' },
   { id: 'prophetic', ar: 'الأدعية النبوية', en: 'Prophetic Supplications', icon: HeartHandshake, officialIds: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46], descriptionAr: 'الهم والكرب والدين والاستغفار', descriptionEn: 'Worry, distress, debt and forgiveness' },
   { id: 'general', ar: 'كل الفصول والأدعية', en: 'All Chapters & Duas', icon: BookOpen, descriptionAr: 'تصفح الفهرس الرسمي الكامل', descriptionEn: 'Browse the complete official index' },
+  { id: 'multiplied', ar: 'الأذكار المضاعفة', en: 'Multiplied Adhkar', icon: Sparkles, custom: true, count: multipliedEntryCount, descriptionAr: 'صيغ موثقة مع عدّها ومراجعها', descriptionEn: 'Verified formulas with counts and references' },
 ];
 
 const officialTitle = (id) => officialIndex.find((item) => item.ID === Number(id))?.TITLE || `الفصل ${id}`;
@@ -88,7 +92,7 @@ export default function AdhkarPage() {
     <div className="adhkar-page page-enter">
       <PageHeader eyebrow={settings.lang === 'ar' ? 'حصن المسلم · ذكر وتدبر' : 'HISN AL-MUSLIM · REMEMBRANCE'} title={t('adhkar')} description={settings.lang === 'ar' ? 'أذكار يومك بطريقة هادئة وسهلة على الجوال، مع العدّاد والمراجع.' : 'Your daily remembrance, made calm and mobile-friendly with counters and references.'} actions={<Badge tone="gold"><Sparkles size={14} />{settings.lang === 'ar' ? 'وظيفتك اليومية' : 'Your daily wird'}</Badge>} />
 
-      <div className="adhkar-category-grid">{groups.map((item) => { const Icon = item.icon; const active = !isOfficialSingle && item.id === groupId; const count = item.seed ? adhkarSeed.items.filter((row) => row.categoryId === item.seed || row.categoryId === 'both').length : item.officialIds?.length || officialIndex.length; return <button type="button" key={item.id} className={cx('adhkar-category-card', active && 'active')} onClick={() => selectGroup(item.id)}><span className={`adhkar-category-icon category-${item.id}`}><Icon size={22} /></span><span><strong>{settings.lang === 'ar' ? item.ar : item.en}</strong><small>{settings.lang === 'ar' ? item.descriptionAr : item.descriptionEn}</small></span><span className="category-count">{item.seed ? `${count} ${settings.lang === 'ar' ? 'ذكر' : 'dhikr'}` : item.officialIds ? `${count} ${settings.lang === 'ar' ? 'فصول' : 'chapters'}` : `${officialIndex.length} ${settings.lang === 'ar' ? 'فصلًا' : 'chapters'}`}</span></button>; })}</div>
+      <div className="adhkar-category-grid">{groups.map((item) => { const Icon = item.icon; const active = !isOfficialSingle && item.id === groupId; const count = item.custom ? item.count : item.seed ? adhkarSeed.items.filter((row) => row.categoryId === item.seed || row.categoryId === 'both').length : item.officialIds?.length || officialIndex.length; return <button type="button" key={item.id} className={cx('adhkar-category-card', active && 'active')} onClick={() => selectGroup(item.id)}><span className={`adhkar-category-icon category-${item.id}`}><Icon size={22} /></span><span><strong>{settings.lang === 'ar' ? item.ar : item.en}</strong><small>{settings.lang === 'ar' ? item.descriptionAr : item.descriptionEn}</small></span><span className="category-count">{item.seed || item.custom ? `${count} ${settings.lang === 'ar' ? 'صيغة' : 'formula(s)'}` : item.officialIds ? `${count} ${settings.lang === 'ar' ? 'فصول' : 'chapters'}` : `${officialIndex.length} ${settings.lang === 'ar' ? 'فصلًا' : 'chapters'}`}</span></button>; })}</div>
 
       <div className="adhkar-toolbar content-card"><div className="adhkar-current-title"><span className="adhkar-current-icon">{React.createElement(activeGroup.icon || BookOpen, { size: 23 })}</span><div><h2>{settings.lang === 'ar' ? activeGroup.ar : activeGroup.en}</h2><p dir="auto">{settings.lang === 'ar' ? activeGroup.descriptionAr : activeGroup.sourceTitle ? `${activeGroup.sourceTitle} · ${activeGroup.descriptionEn}` : activeGroup.descriptionEn}</p></div></div><div className="adhkar-progress"><div><span>{t('progress')}</span><strong>{progress}%</strong></div><span className="progress-track"><i style={{ width: `${progress}%` }} /></span><small>{completed} / {items.length || '—'} {t('completed')}</small></div><div className="adhkar-search"><Search size={17} /><input aria-label={settings.lang === 'ar' ? 'ابحث في الأذكار' : 'Search adhkar'} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={settings.lang === 'ar' ? 'ابحث في الأذكار…' : 'Search adhkar…'} />{query && <IconButton label={t('close')} onClick={() => setQuery('')}><RotateCcw size={15} /></IconButton>}</div></div>
 

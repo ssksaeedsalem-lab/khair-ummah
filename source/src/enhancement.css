@@ -1,0 +1,219 @@
+/* Khair Ummah enhancement layer. Colors and brand tokens stay in sandy.css. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.inline-message{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--surface-2);color:var(--muted);font-size:11px;line-height:1.7}
+.inline-message.error{background:color-mix(in srgb,var(--danger) 8%,var(--surface));color:var(--danger)}
+.content-card{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.button,.icon-button,.nav-link,.quick-access-card,.adhkar-category-card,.adhkar-shortcut,.scholar-chip,.recent-list button{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.button:focus-visible,.icon-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 75%,transparent);outline-offset:3px}
+
+/* Homepage prayer panel */
+.homepage-prayer{margin:22px 0 29px;padding:25px 26px;scroll-margin-top:100px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--gold-2) 22%,var(--surface)))}
+.prayer-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:19px}
+.prayer-section-heading h2{margin:4px 0 5px;color:var(--heading);font-size:23px;line-height:1.35}
+.prayer-section-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.prayer-section-heading>.text-button{flex:none;margin-top:7px}
+.prayer-location-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.prayer-location-name{display:flex;align-items:center;gap:10px;min-width:0}
+.prayer-location-name>div{min-width:0}
+.prayer-location-name strong{display:block;color:var(--heading);font-size:12px;overflow-wrap:anywhere}
+.prayer-location-name small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+.icon-badge{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:var(--gold-2);color:var(--gold-dark)}
+.prayer-location-name .prayer-coordinates{display:block;justify-content:initial;margin:2px 0 0;color:var(--muted);font-size:10px;text-align:start}
+.prayer-location-actions{display:flex;align-items:center;gap:7px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.manual-location-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;margin-top:11px;padding:12px;border:1px dashed var(--line-strong);border-radius:11px;background:var(--surface-2)}
+.manual-location-form label,.prayer-place-search>label{display:block;margin-bottom:4px;color:var(--muted);font-size:10px}
+.manual-location-form input,.place-search-form input,.prayer-place-search input{min-width:0;width:100%;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--heading);padding:9px 10px;outline:none;font-size:12px}
+.manual-location-form input:focus,.place-search-form input:focus,.prayer-place-search input:focus{border-color:var(--gold)}
+.place-search-form{display:flex;align-items:center;gap:8px;margin-top:12px;padding:7px 8px 7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted)}
+.place-search-form>svg{flex:none;color:var(--gold-dark)}
+.place-search-form input{flex:1;border:0;background:transparent;padding:5px 0;box-shadow:none}
+.place-search-form input:focus{outline:none}
+.place-search-form .button{flex:none}
+.place-search-results{list-style:none;margin:7px 0 0;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--surface);max-height:260px;overflow:auto;box-shadow:var(--shadow)}
+.place-search-results li+li{border-top:1px solid var(--line)}
+.place-search-results button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;text-align:start}
+.place-search-results button:hover{background:var(--surface-2)}
+.place-search-results strong{color:var(--heading);font-size:11px}
+.place-search-results span{color:var(--muted);font-size:10px;line-height:1.6}
+.geocoding-attribution{margin:7px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
+.geocoding-attribution a{color:var(--green-2);text-decoration:underline;text-underline-offset:2px}
+.prayer-preferences-row{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-top:15px}
+.prayer-preferences-row>label{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--muted);font-size:10px}
+.prayer-preferences-row select{min-width:210px;max-width:100%;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--heading);padding:8px 10px;outline:none;font-size:11px}
+.time-format-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2)}
+.time-format-switch button{min-width:38px;min-height:30px;padding:4px 9px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:10px;font-weight:600}
+.time-format-switch button.active{background:var(--surface);color:var(--gold-dark);box-shadow:0 2px 6px rgba(91,76,57,.08)}
+.prayer-list-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 0 10px}
+.prayer-list-header h3{margin:0;color:var(--heading);font-size:15px}
+.prayer-list-header p{margin:2px 0 0;color:var(--muted);font-size:10px}
+.prayer-times-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0}
+.prayer-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(100px,auto);align-items:center;gap:13px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);transition:border-color .2s,background .2s,box-shadow .2s}
+.prayer-row.next-prayer{border-color:var(--gold);background:color-mix(in srgb,var(--gold-2) 48%,var(--surface));box-shadow:inset 3px 0 0 var(--gold)}
+[dir='rtl'] .prayer-row.next-prayer{box-shadow:inset -3px 0 0 var(--gold)}
+.prayer-row-name{display:flex;align-items:center;gap:9px;min-width:0}
+.prayer-row-name>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.prayer-row-name strong{color:var(--heading);font-size:12px}
+.prayer-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--gold)}
+.next-label{padding:2px 6px;border-radius:5px;background:var(--gold-2);color:var(--gold-dark);font-size:8px;white-space:nowrap}
+.prayer-time{color:var(--heading);font-size:19px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prayer-row-countdown{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;color:var(--muted);font-size:9px;text-align:end}
+.prayer-row-countdown>span{white-space:nowrap}
+.prayer-row-countdown strong{color:var(--gold-dark);font-size:10px}
+.prayer-bell{width:32px;height:32px;display:inline-grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--gold-dark)}
+.prayer-bell:hover{background:var(--gold-2);border-color:var(--gold)}
+.prayer-bell.muted{color:var(--muted)}
+.next-prayer-banner{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:14px;padding:13px 15px;border:1px solid var(--line-strong);border-radius:12px;background:var(--gold-2)}
+.next-prayer-banner>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.next-prayer-banner strong{color:var(--heading);font-size:14px}
+.next-prayer-banner .eyebrow{font-size:9px}
+.next-prayer-banner .countdown{direction:ltr;color:var(--gold-dark);font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prayer-notification-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.prayer-notification-row>div{display:flex;flex-direction:column;gap:2px}
+.prayer-notification-row strong{color:var(--heading);font-size:11px}
+.prayer-notification-row small{color:var(--muted);font-size:9px;line-height:1.7}
+.switch{position:relative;width:43px;height:24px;flex:none;padding:0;border:1px solid var(--line-strong);border-radius:20px;background:var(--surface-3);transition:background .2s,border-color .2s}
+.switch>span{position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.15);transition:transform .2s}
+.switch.on{background:var(--gold);border-color:var(--gold)}
+.switch.on>span{transform:translateX(19px)}
+[dir='rtl'] .switch.on>span{transform:translateX(-19px)}
+.homepage-prayer>.prayer-source-note{margin-top:12px}
+
+/* Full prayer page additions */
+.prayer-place-search{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.prayer-place-search>div{display:flex;align-items:center;gap:6px}
+.prayer-place-search>div>svg{flex:none;color:var(--gold-dark)}
+.prayer-place-search input{flex:1;padding:8px}
+.prayer-place-search .button{flex:none}
+.prayer-place-search+.place-search-results{margin-top:8px}
+.prayer-grid .prayer-time-row{gap:8px}
+.prayer-row-alert{width:29px;height:29px;display:inline-grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--gold-dark)}
+.prayer-row-alert.muted{color:var(--muted)}
+.prayer-time-format{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.prayer-alert-preferences{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.prayer-alert-preferences>span{width:100%;color:var(--muted);font-size:10px}
+.prayer-alert-preferences button{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font-size:9px}
+.prayer-alert-preferences button.active{border-color:var(--gold);background:var(--gold-2);color:var(--gold-dark)}
+
+/* Verified multiplied adhkar */
+.multiplied-intro{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px;padding:18px 20px;background:var(--gold-2);border-color:var(--line-strong)}
+.multiplied-intro>svg{flex:none;color:var(--gold-dark);margin-top:2px}
+.multiplied-intro h2{margin:0 0 4px;color:var(--heading);font-size:15px}
+.multiplied-intro p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.multiplied-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px;padding:12px 15px}
+.multiplied-search{display:flex;align-items:center;gap:7px;flex:1;max-width:520px;color:var(--muted)}
+.multiplied-search>svg{flex:none;color:var(--gold-dark)}
+.multiplied-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:12px}
+.multiplied-search .text-button{flex:none}
+.multiplied-category-list{display:flex;flex-direction:column;gap:17px}
+.multiplied-category{padding:20px 22px}
+.multiplied-category-heading{display:flex;align-items:center;gap:11px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.multiplied-category-icon{width:41px;height:41px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--green-3);color:var(--gold-dark)}
+.multiplied-category-heading>div{flex:1;min-width:0}
+.multiplied-category-heading h2{margin:0;color:var(--heading);font-size:18px}
+.multiplied-category-heading p{margin:3px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+.multiplied-entries{display:flex;flex-direction:column}
+.multiplied-entry{padding:18px 0 0}
+.multiplied-entry+.multiplied-entry{margin-top:18px;border-top:1px solid var(--line)}
+.multiplied-entry-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.multiplied-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.multiplied-actions{display:flex;align-items:center;gap:1px;margin-inline-start:auto}
+.multiplied-actions .icon-button{width:31px;height:31px}
+.multiplied-arabic{margin:16px 0 10px;color:var(--heading);font-family:'Amiri Quran',serif;font-size:26px;line-height:2.05;overflow-wrap:anywhere}
+.multiplied-translation{margin:0 0 14px;padding:10px 12px;border-inline-start:2px solid var(--gold);border-radius:0 8px 8px 0;background:var(--surface-2);color:var(--muted);font-size:12px;line-height:1.9}
+.multiplied-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.multiplied-meta-grid>div{display:flex;flex-direction:column;gap:3px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);min-width:0}
+.multiplied-meta-grid span,.multiplied-virtue>span{color:var(--muted);font-size:9px;font-weight:600}
+.multiplied-meta-grid strong{color:var(--heading);font-size:10px;font-weight:500;line-height:1.8;overflow-wrap:anywhere}
+.multiplied-source-cell{grid-column:1/-1}
+.multiplied-source-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px}
+.multiplied-source-links a{display:inline-flex;align-items:center;gap:4px;color:var(--green-2);font-size:10px;text-decoration:underline;text-underline-offset:2px}
+.multiplied-virtue{margin-top:10px;padding:10px 11px;border-radius:9px;background:color-mix(in srgb,var(--green-3) 65%,var(--surface))}
+.multiplied-virtue.empty{background:var(--surface-2)}
+.multiplied-virtue p{margin:3px 0 0;color:var(--text);font-size:11px;line-height:1.9}
+.multiplied-note{margin:10px 0 0;padding:10px 11px;border:1px dashed var(--clay);border-radius:9px;color:var(--clay);font-size:10px;line-height:1.9}
+.multiplied-counter-row{display:flex;align-items:center;gap:15px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.multiplied-counter{width:120px;flex:none}
+.multiplied-counter .counter-main{width:105px;height:65px}
+.multiplied-counter .progress-track{display:block;margin-top:6px}
+.multiplied-counter-side{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.multiplied-counter-side>span{color:var(--muted);font-size:10px}
+.multiplied-no-count{margin:13px 0 0;color:var(--muted);font-size:10px}
+.additional-formula-card{border-color:color-mix(in srgb,var(--clay) 45%,var(--line));background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--clay) 7%,var(--surface)))}
+.additional-formula-card .multiplied-category-icon{background:color-mix(in srgb,var(--clay) 15%,var(--surface));color:var(--clay)}
+.additional-formula-card .multiplied-arabic{color:var(--text)}
+.multiplied-empty{padding:35px 20px;text-align:center;color:var(--muted)}
+.multiplied-empty>svg{margin:0 auto 10px;color:var(--gold-dark)}
+.multiplied-empty h2{margin:0 0 5px;color:var(--heading);font-size:17px}
+.multiplied-empty p{margin:0;font-size:11px}
+.multiplied-adhkar-page>.content-method-note{margin-top:20px}
+
+@media(max-width:1000px){
+  .homepage-prayer{padding:21px}
+  .prayer-location-bar{align-items:flex-start;flex-direction:column}
+  .prayer-location-actions{justify-content:flex-start}
+  .prayer-preferences-row{align-items:flex-start;flex-direction:column}
+  .prayer-preferences-row select{width:100%;min-width:0}
+  .multiplied-category{padding:18px}
+}
+@media(max-width:650px){
+  .homepage-prayer{margin:16px 0 23px;padding:16px 13px;border-radius:15px;scroll-margin-top:78px}
+  .prayer-section-heading{gap:10px;margin-bottom:15px}
+  .prayer-section-heading h2{font-size:20px}
+  .prayer-section-heading p{font-size:10px}
+  .prayer-section-heading>.text-button{font-size:10px}
+  .prayer-location-bar{padding:11px;gap:11px}
+  .prayer-location-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .prayer-location-actions .button{width:100%;padding-inline:7px;font-size:10px}
+  .manual-location-form{grid-template-columns:1fr;gap:8px;padding:10px}
+  .place-search-form{padding:6px 7px;gap:5px}
+  .place-search-form .button{font-size:10px;padding-inline:9px}
+  .prayer-preferences-row{gap:11px}
+  .time-format-switch button{min-width:44px;min-height:34px}
+  .prayer-list-header{margin-top:17px}
+  .prayer-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:10px}
+  .prayer-row-countdown{grid-column:1/-1;justify-content:space-between;text-align:start}
+  .prayer-row-countdown:empty{display:none}
+  .prayer-time{font-size:18px}
+  .prayer-bell{width:38px;height:38px}
+  .next-prayer-banner{align-items:flex-start;flex-wrap:wrap;padding:11px;gap:9px}
+  .next-prayer-banner .countdown{font-size:15px}
+  .prayer-notification-row{gap:10px}
+  .prayer-notification-row small{font-size:9px}
+  .switch{width:46px;height:26px}
+  .switch>span{width:18px;height:18px}
+  .switch.on>span{transform:translateX(20px)}
+  [dir='rtl'] .switch.on>span{transform:translateX(-20px)}
+  .prayer-place-search>div{flex-wrap:wrap}
+  .prayer-place-search input{min-width:130px}
+  .prayer-place-search .button{width:100%}
+  .prayer-time-format{align-items:flex-start;flex-direction:column}
+  .prayer-time-format .time-format-switch{width:100%}
+  .prayer-time-format .time-format-switch button{flex:1}
+  .prayer-grid .prayer-time-row{flex-wrap:wrap}
+  .prayer-grid .prayer-time-row>strong{margin-inline-start:auto}
+  .multiplied-intro{padding:14px;gap:9px}
+  .multiplied-intro h2{font-size:14px}
+  .multiplied-intro p{font-size:10px}
+  .multiplied-toolbar{align-items:flex-start;flex-direction:column;gap:9px;padding:11px}
+  .multiplied-search{max-width:none;width:100%}
+  .multiplied-category{padding:14px 12px;border-radius:14px}
+  .multiplied-category-heading{align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .multiplied-category-icon{width:35px;height:35px}
+  .multiplied-category-heading h2{font-size:16px}
+  .multiplied-category-heading .badge{margin-inline-start:43px}
+  .multiplied-entry{padding-top:14px}
+  .multiplied-entry+.multiplied-entry{margin-top:14px}
+  .multiplied-entry-top{align-items:flex-start}
+  .multiplied-actions .icon-button{width:34px;height:34px}
+  .multiplied-arabic{font-size:23px;line-height:2.05;margin-top:13px}
+  .multiplied-translation{font-size:11px;padding:9px}
+  .multiplied-meta-grid{grid-template-columns:1fr;gap:7px}
+  .multiplied-source-cell{grid-column:auto}
+  .multiplied-counter-row{gap:10px}
+  .multiplied-counter{width:105px}
+  .multiplied-counter .counter-main{width:96px}
+  .multiplied-adhkar-page .content-method-note>button{margin-inline-start:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .content-card,.button,.icon-button,.nav-link,.quick-access-card,.adhkar-category-card,.adhkar-shortcut,.scholar-chip,.recent-list button,.prayer-row,.switch,.switch>span{transition:none!important}
+}

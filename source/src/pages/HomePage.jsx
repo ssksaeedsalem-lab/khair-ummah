@@ -15,6 +15,7 @@ import { AyahContent } from '../components/Ayah';
 import { Badge, SectionHeader } from '../components/Ui';
 import ScholarIllustration from '../components/ScholarIllustration';
 import ReadingStreak from '../components/ReadingStreak';
+import PrayerSection from '../components/PrayerSection';
 
 export default function HomePage() {
   const { settings, navigate, lastRead, updateLastRead, bookmarks, toggleBookmark, isBookmarked, counters, history } = useApp();
@@ -60,6 +61,8 @@ export default function HomePage() {
       </section>
 
       <ReadingStreak />
+
+      <PrayerSection />
 
       <form className="home-search" onSubmit={submitSearch}>
         <Search size={20} />

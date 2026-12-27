@@ -1,286 +1,141 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AlertCircle, Bell, BellRing, CalendarDays, Check, Clock3, ExternalLink,
-  LoaderCircle, LocateFixed, MapPin, Navigation, RefreshCw,
+  AlertCircle, Bell, BellOff, BellRing, CalendarDays, Check, Clock3,
+  ExternalLink, LoaderCircle, LocateFixed, MapPin, Navigation, RefreshCw, Search,
 } from 'lucide-react';
 import { useApp } from '../lib/store';
-import { cleanPrayerTime, getNextPrayer, getPrayerSchedule, pad2 } from '../lib/prayer';
-import { formatDate, readStorage, writeStorage } from '../lib/utils';
+import { usePrayer, prayerErrorText, prayerLocationErrorText } from '../lib/prayer-store';
+import {
+  PRAYER_KEYS, PRAYER_METHODS, PRAYER_ROWS, cleanPrayerTime, formatCountdown,
+  formatPrayerTime, getNextPrayer, getPrayerRows, prayerCountdownSeconds,
+} from '../lib/prayer';
+import { formatDate } from '../lib/utils';
+import { placeLabel, placeName, searchPlaces } from '../lib/geocoding';
 import { Badge, PageHeader } from '../components/Ui';
 
-const LOCATION_KEY = 'khair-prayer-location-v1';
-const METHOD_KEY = 'khair-prayer-method-v1';
-const CACHE_KEY = 'khair-prayer-cache-v1';
-const NOTIFY_KEY = 'khair-prayer-notifications-v1';
-
-const PRAYER_ROWS = [
-  { key: 'Fajr', ar: 'الفجر', en: 'Fajr' },
-  { key: 'Sunrise', ar: 'الشروق', en: 'Sunrise' },
-  { key: 'Dhuhr', ar: 'الظهر', en: 'Dhuhr' },
-  { key: 'Asr', ar: 'العصر', en: 'Asr' },
-  { key: 'Maghrib', ar: 'المغرب', en: 'Maghrib' },
-  { key: 'Isha', ar: 'العشاء', en: 'Isha' },
-];
-
-const METHODS = [
-  { id: 3, ar: 'رابطة العالم الإسلامي', en: 'Muslim World League' },
-  { id: 4, ar: 'أم القرى', en: 'Umm al-Qura' },
-  { id: 2, ar: 'الجمعية الإسلامية لأمريكا الشمالية', en: 'ISNA' },
-  { id: 1, ar: 'جامعة العلوم الإسلامية بكراتشي', en: 'Karachi University' },
-  { id: 5, ar: 'الهيئة المصرية للمساحة', en: 'Egyptian Survey Authority' },
-];
-
-function validCoordinates(value) {
-  if (!value) return false;
+function coordinatesOf(value) {
+  if (!value) return null;
   const latitude = Number(value.latitude);
   const longitude = Number(value.longitude);
-  return Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
-}
-
-function locationErrorText(code, isArabic) {
-  if (code === 'denied') return isArabic ? 'تم رفض إذن الموقع. يمكنك إدخال الإحداثيات يدويًا.' : 'Location permission was denied. You can enter coordinates manually.';
-  if (code === 'timeout') return isArabic ? 'انتهت مهلة تحديد الموقع. حاول مرة أخرى أو أدخل موقعك يدويًا.' : 'Location detection timed out. Try again or enter your location manually.';
-  if (code === 'unsupported') return isArabic ? 'متصفحك لا يدعم تحديد الموقع. يمكنك إدخال موقعك يدويًا.' : 'Your browser does not support geolocation. You can enter your location manually.';
-  if (code === 'unavailable') return isArabic ? 'تعذر تحديد موقعك من الجهاز. حاول مرة أخرى أو أدخله يدويًا.' : 'Your device could not determine your location. Try again or enter it manually.';
-  if (code === 'invalid') return isArabic ? 'الإحداثيات غير صحيحة.' : 'The coordinates are invalid.';
-  return isArabic ? 'تعذر تحديد الموقع. يمكنك إدخاله يدويًا.' : 'Location could not be detected. You can enter it manually.';
-}
-
-function countdownText(minutes, isArabic) {
-  const hours = Math.floor(minutes / 60);
-  const remaining = minutes % 60;
-  if (isArabic) return `${hours ? `${hours} ساعة ` : ''}${remaining} دقيقة`;
-  return `${hours ? `${hours}h ` : ''}${remaining}m`;
-}
-
-function notificationSupported() {
-  return typeof window !== 'undefined' && 'Notification' in window;
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
+  return { latitude, longitude };
 }
 
 export default function PrayerTimesPage() {
-  const { settings, notify } = useApp();
+  const { settings, notify, navigate } = useApp();
   const isArabic = settings.lang === 'ar';
-  const [location, setLocation] = useState(() => {
-    const saved = readStorage(LOCATION_KEY, null);
-    return validCoordinates(saved) ? saved : null;
-  });
-  const [method, setMethod] = useState(() => {
-    const saved = Number(readStorage(METHOD_KEY, 3));
-    return METHODS.some((item) => item.id === saved) ? saved : 3;
-  });
-  const [cache, setCache] = useState(() => readStorage(CACHE_KEY, null));
-  const todayPath = `${pad2(new Date().getDate())}-${pad2(new Date().getMonth() + 1)}-${new Date().getFullYear()}`;
-  const cacheMatches = Boolean(
-    cache?.timings && typeof cache.timings === 'object'
-    && cache.date === todayPath && cache.method === method
-    && location && validCoordinates(cache.location)
-    && Number(cache.location.latitude) === Number(location.latitude)
-    && Number(cache.location.longitude) === Number(location.longitude)
-  );
-  const timings = cacheMatches ? cache.timings : null;
-  const timeZone = cacheMatches ? cache.timeZone || '' : '';
-  const [locationError, setLocationError] = useState(null);
-  const [locating, setLocating] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const {
+    location, place, applyLocation, detectLocation, locating, locationError,
+    method, changeMethod, timeFormat, changeTimeFormat, cache, timings, timeZone,
+    loading, errorCode, fetchTimings, now, notificationsEnabled, toggleNotifications,
+    permission, prayerNotifications, togglePrayerNotification,
+  } = usePrayer();
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState(false);
   const [manualLat, setManualLat] = useState(() => location ? String(location.latitude) : '');
   const [manualLng, setManualLng] = useState(() => location ? String(location.longitude) : '');
-  const [notificationsEnabled, setNotificationsEnabled] = useState(() => readStorage(NOTIFY_KEY, false) === true);
-  const [permission, setPermission] = useState(() => notificationSupported() ? window.Notification.permission : 'unsupported');
-  const [now, setNow] = useState(() => new Date());
-  const requestStarted = useRef(false);
-  const requestId = useRef(0);
+  const searchId = useRef(0);
+  const mounted = useRef(true);
 
-  const applyLocation = useCallback((value) => {
-    const next = { latitude: Number(value.latitude), longitude: Number(value.longitude) };
-    if (!validCoordinates(next)) {
-      setLocationError('invalid');
-      return false;
-    }
-    setLocation(next);
-    setManualLat(String(next.latitude));
-    setManualLng(String(next.longitude));
-    setLocationError(null);
-    writeStorage(LOCATION_KEY, next);
-    return true;
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
   }, []);
-
-  const detectLocation = useCallback(() => {
-    if (!navigator.geolocation) {
-      setLocationError('unsupported');
-      return;
-    }
-    setLocating(true);
-    setLocationError(null);
-    navigator.geolocation.getCurrentPosition((position) => {
-      applyLocation({ latitude: position.coords.latitude, longitude: position.coords.longitude });
-      setLocating(false);
-    }, (reason) => {
-      setLocationError(reason.code === 1 ? 'denied' : reason.code === 3 ? 'timeout' : reason.code === 2 ? 'unavailable' : 'error');
-      setLocating(false);
-    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
-  }, [applyLocation]);
-
   useEffect(() => {
-    if (requestStarted.current) return;
-    requestStarted.current = true;
-    if (!location) detectLocation();
-  }, [detectLocation, location]);
-
-  const fetchTimings = useCallback(async (coordinates, calculationMethod) => {
-    if (!validCoordinates(coordinates)) return;
-    const currentRequest = ++requestId.current;
-    const date = new Date();
-    const datePath = `${pad2(date.getDate())}-${pad2(date.getMonth() + 1)}-${date.getFullYear()}`;
-    const query = new URLSearchParams({
-      latitude: String(coordinates.latitude),
-      longitude: String(coordinates.longitude),
-      method: String(calculationMethod),
-    });
-    setLoading(true);
-    setError('');
-    try {
-      const response = await fetch(`https://api.aladhan.com/v1/timings/${datePath}?${query.toString()}`);
-      const payload = await response.json();
-      if (!response.ok || payload.code !== 200 || !payload.data?.timings) throw new Error(`Prayer times HTTP ${response.status}`);
-      if (currentRequest !== requestId.current) return;
-      const nextTimeZone = payload.data?.meta?.timezone || payload.meta?.timezone || '';
-      const nextCache = {
-        timings: payload.data.timings,
-        timeZone: nextTimeZone,
-        location: { latitude: Number(coordinates.latitude), longitude: Number(coordinates.longitude) },
-        method: calculationMethod,
-        date: datePath,
-        updatedAt: Date.now(),
-      };
-      setCache(nextCache);
-      writeStorage(CACHE_KEY, nextCache);
-    } catch (reason) {
-      if (currentRequest === requestId.current) setError(isArabic ? 'تعذر جلب مواقيت الصلاة. تحقّق من الاتصال وحاول مرة أخرى.' : 'Could not load prayer times. Check your connection and try again.');
-    } finally {
-      if (currentRequest === requestId.current) setLoading(false);
+    if (location) {
+      setManualLat(String(location.latitude));
+      setManualLng(String(location.longitude));
     }
-  }, [isArabic]);
+  }, [location?.latitude, location?.longitude]);
+  useEffect(() => { setResults([]); setSearchError(false); }, [query]);
 
-  useEffect(() => {
-    if (location) fetchTimings(location, method);
+  const displayPlace = place || (location ? {
+    names: { ar: 'موقعي الحالي', en: 'Current location' },
+    latitude: location.latitude, longitude: location.longitude,
+  } : null);
+  const rows = getPrayerRows(timings);
+  const nextPrayer = timings ? getNextPrayer(timings, now, timeZone) : null;
+  const nextRow = nextPrayer ? PRAYER_ROWS.find((row) => row.key === nextPrayer.key) : null;
+  const remaining = prayerCountdownSeconds(nextPrayer, now, timeZone);
+
+  const retry = useCallback(() => {
+    if (location) fetchTimings(location, method, true);
   }, [location, method, fetchTimings]);
 
-  useEffect(() => {
-    const interval = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (!notificationSupported()) {
-      setPermission('unsupported');
-      if (notificationsEnabled) {
-        setNotificationsEnabled(false);
-        writeStorage(NOTIFY_KEY, false);
-      }
-      return;
-    }
-    const currentPermission = window.Notification.permission;
-    setPermission(currentPermission);
-    if (currentPermission !== 'granted' && notificationsEnabled) {
-      setNotificationsEnabled(false);
-      writeStorage(NOTIFY_KEY, false);
-    }
-  }, []); // Synchronize a previously saved preference with the browser's current permission.
-
-  const requestNotifications = async () => {
-    if (!notificationSupported()) {
-      setPermission('unsupported');
-      notify(isArabic ? 'متصفحك لا يدعم تنبيهات المتصفح.' : 'Your browser does not support notifications.', 'error');
-      return;
-    }
-    try {
-      const result = window.Notification.permission === 'granted' ? 'granted' : await window.Notification.requestPermission();
-      setPermission(result);
-      const enabled = result === 'granted';
-      setNotificationsEnabled(enabled);
-      writeStorage(NOTIFY_KEY, enabled);
-      notify(enabled
-        ? (isArabic ? 'تم تفعيل تنبيهات مواقيت الصلاة.' : 'Prayer time notifications enabled.')
-        : (isArabic ? 'لم يتم منح إذن التنبيهات.' : 'Notification permission was not granted.'), enabled ? 'success' : 'error');
-    } catch {
-      notify(isArabic ? 'تعذر طلب إذن التنبيهات.' : 'Could not request notification permission.', 'error');
-    }
-  };
-
-  const toggleNotifications = () => {
-    if (notificationsEnabled) {
-      setNotificationsEnabled(false);
-      writeStorage(NOTIFY_KEY, false);
-      return;
-    }
-    requestNotifications();
-  };
-
-  useEffect(() => {
-    if (!notificationsEnabled || permission !== 'granted' || !timings || !notificationSupported()) return undefined;
-    const timers = getPrayerSchedule(timings, new Date(), timeZone).map((item) => {
-      const delay = item.delayMinutes * 60000;
-      if (delay <= 0 || delay > 2147483647) return null;
-      return window.setTimeout(() => {
-        try {
-          const row = PRAYER_ROWS.find((entry) => entry.key === item.key);
-          new window.Notification(isArabic ? `حان وقت صلاة ${row?.ar || item.key}` : `Time for ${row?.en || item.key} prayer`, {
-            body: isArabic ? `موعد صلاة ${row?.ar || item.key} ${item.time}${item.tomorrow ? ' غدًا' : ''}.` : `${row?.en || item.key} prayer at ${item.time}${item.tomorrow ? ' tomorrow' : ''}.`,
-            icon: new URL('icon.svg', document.baseURI).href,
-            tag: `khair-prayer-${item.key}-${item.tomorrow ? 'tomorrow' : 'today'}`,
-          });
-        } catch {
-          notify(isArabic ? 'تعذر عرض التنبيه.' : 'Could not display the notification.', 'error');
-        }
-      }, delay);
-    }).filter(Boolean);
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [notificationsEnabled, permission, timings, timeZone, settings.lang, notify, isArabic]);
-
-  const nextPrayer = getNextPrayer(timings, now, timeZone);
-  const nextRow = PRAYER_ROWS.find((row) => row.key === nextPrayer?.key);
-
-  const submitManualLocation = (event) => {
+  const doSearch = useCallback(async (event) => {
     event.preventDefault();
-    applyLocation({ latitude: manualLat, longitude: manualLng });
-  };
+    if (!String(query || '').trim()) { setSearchError(true); return; }
+    const current = ++searchId.current;
+    setSearching(true);
+    setSearchError(false);
+    const response = await searchPlaces(query, settings.lang);
+    if (!mounted.current || current !== searchId.current) return;
+    setResults(response.places);
+    setSearchError(response.error === 'unavailable');
+    setSearching(false);
+  }, [query, settings.lang]);
+
+  const choosePlace = useCallback((result) => {
+    if (!applyLocation(result, result, 'search')) return;
+    setResults([]);
+    setQuery('');
+    notify(isArabic ? `تم اختيار ${placeName(result, settings.lang)}.` : `${placeName(result, settings.lang)} selected.`, 'success');
+  }, [applyLocation, isArabic, notify, settings.lang]);
+
+  const submitManualLocation = useCallback((event) => {
+    event.preventDefault();
+    const coordinates = coordinatesOf({ latitude: manualLat, longitude: manualLng });
+    if (!coordinates) return;
+    applyLocation(coordinates, {
+      names: { ar: 'موقع مخصص', en: 'Custom location' },
+      latitude: coordinates.latitude, longitude: coordinates.longitude,
+    }, 'manual');
+    notify(isArabic ? 'تم حفظ الموقع اليدوي.' : 'Custom location saved.', 'success');
+  }, [manualLat, manualLng, applyLocation, isArabic, notify]);
 
   return <div className="prayer-page page-enter">
-    <PageHeader eyebrow={isArabic ? 'وقتك للصلاة · حسب موقعك' : 'YOUR PRAYER TIME · BY LOCATION'} title={isArabic ? 'مواقيت الصلاة' : 'Prayer times'} description={isArabic ? 'حدّد موقعك تلقائيًا واعرف موعد الصلاة القادمة مع تنبيهات المتصفح.' : 'Detect your location automatically and get the next prayer with browser notifications.'} actions={<Badge tone="sage"><MapPin size={14} />{location ? (isArabic ? 'الموقع محفوظ' : 'Location saved') : (isArabic ? 'الموقع غير محدد' : 'Location not set')}</Badge>} />
+    <PageHeader eyebrow={isArabic ? 'وقتك للصلاة · حسب موقعك' : 'YOUR PRAYER TIME · BY LOCATION'} title={isArabic ? 'مواقيت الصلاة' : 'Prayer times'} description={isArabic ? 'ابحث عن مكانك أو حدده تلقائيًا، واختر طريقة الحساب وتنبيهات كل صلاة.' : 'Search for your place or detect it automatically, then choose a calculation method and per-prayer alerts.'} actions={<Badge tone="sage"><MapPin size={14} />{location ? (isArabic ? 'الموقع محفوظ' : 'Location saved') : (isArabic ? 'الموقع غير محدد' : 'Location not set')}</Badge>} />
 
     <section className="prayer-next-card content-card">
       <div className="prayer-next-icon"><Clock3 size={25} /></div>
-      <div><span className="eyebrow">{isArabic ? 'الصلاة القادمة' : 'NEXT PRAYER'}</span><h2>{nextPrayer ? `${isArabic ? nextRow?.ar : nextRow?.en}${nextPrayer.tomorrow ? (isArabic ? ' · غدًا' : ' · tomorrow') : ''}` : (isArabic ? 'جارٍ حساب المواقيت' : 'Calculating prayer times')}</h2><p>{nextPrayer ? `${nextPrayer.time} · ${countdownText(nextPrayer.delayMinutes, isArabic)}` : (isArabic ? 'سيظهر الموعد بعد تحديد الموقع.' : 'The time will appear after your location is set.')}</p></div>
-      {nextPrayer && <Badge tone="gold">{nextPrayer.time}</Badge>}
+      <div><span className="eyebrow">{isArabic ? 'الصلاة القادمة' : 'NEXT PRAYER'}</span><h2>{nextPrayer ? `${isArabic ? nextRow?.ar : nextRow?.en}${nextPrayer.tomorrow ? (isArabic ? ' · غدًا' : ' · tomorrow') : ''}` : (isArabic ? 'حدّد موقعك لعرض الصلاة القادمة' : 'Choose your location to see the next prayer')}</h2><p>{nextPrayer ? `${formatPrayerTime(nextPrayer.time, timeFormat, settings.lang)} · ${formatCountdown(remaining, settings.lang)}` : (isArabic ? 'يمكنك البحث عن مدينة أو إدخال الإحداثيات.' : 'You can search for a city or enter coordinates.')}</p></div>
+      {nextPrayer && <Badge tone="gold">{formatPrayerTime(nextPrayer.time, timeFormat, settings.lang)}</Badge>}
     </section>
 
     <div className="prayer-layout">
       <section className="prayer-times-card content-card">
-        <div className="section-title-row"><div><h2><CalendarDays size={19} />{formatDate(now, settings.lang)}</h2><p>{timeZone ? (isArabic ? `المنطقة الزمنية: ${timeZone}` : `Time zone: ${timeZone}`) : (isArabic ? 'المواقيت حسب موقعك' : 'Times based on your location')}</p></div><button type="button" className="icon-button" onClick={() => location && fetchTimings(location, method)} disabled={!location || loading} aria-label={isArabic ? 'تحديث المواقيت' : 'Refresh prayer times'}><RefreshCw size={18} className={loading ? 'spin' : ''} /></button></div>
-        {error && <div className="prayer-error" role="alert"><AlertCircle size={17} /><span>{error}</span>{location && <button type="button" onClick={() => fetchTimings(location, method)}>{isArabic ? 'إعادة المحاولة' : 'Try again'}</button>}</div>}
+        <div className="section-title-row"><div><h2><CalendarDays size={19} />{formatDate(now, settings.lang)}</h2><p>{timeZone ? (isArabic ? `المنطقة الزمنية: ${timeZone}` : `Time zone: ${timeZone}`) : (isArabic ? 'المواقيت حسب موقعك' : 'Times based on your location')}</p></div><button type="button" className="icon-button" onClick={retry} disabled={!location || loading} aria-label={isArabic ? 'تحديث المواقيت' : 'Refresh prayer times'}><RefreshCw size={18} className={loading ? 'spin' : ''} /></button></div>
+        {errorCode && <div className="prayer-error" role="alert"><AlertCircle size={17} /><span>{prayerErrorText(errorCode, isArabic)}</span>{location && <button type="button" onClick={retry}>{isArabic ? 'إعادة المحاولة' : 'Try again'}</button>}</div>}
         {loading && <div className="prayer-loading" role="status"><LoaderCircle size={18} className="spin" />{isArabic ? 'جارٍ جلب المواقيت…' : 'Loading prayer times…'}</div>}
-        <div className="prayer-grid">{PRAYER_ROWS.map((row) => <div className="prayer-time-row" key={row.key}><span>{isArabic ? row.ar : row.en}</span><strong dir="ltr">{cleanPrayerTime(timings?.[row.key]) || '—'}</strong></div>)}</div>
-        {!timings && !loading && <p className="prayer-empty-note">{isArabic ? 'حدد موقعك أو أدخله يدويًا لعرض المواقيت.' : 'Set your location or enter it manually to see prayer times.'}</p>}
+        <div className="prayer-grid">{rows.map((row) => <div className="prayer-time-row" key={row.key}><span>{isArabic ? row.ar : row.en}</span><strong dir="ltr">{row.time ? formatPrayerTime(row.time, timeFormat, settings.lang) : '—'}</strong>{PRAYER_KEYS.includes(row.key) && <button type="button" className={`prayer-row-alert ${prayerNotifications[row.key] === false ? 'muted' : ''}`} aria-pressed={prayerNotifications[row.key] !== false} aria-label={`${isArabic ? 'تنبيه' : 'Notify'} ${isArabic ? row.ar : row.en}`} onClick={() => togglePrayerNotification(row.key)}>{prayerNotifications[row.key] === false ? <BellOff size={15} /> : <Bell size={15} />}</button>}</div>)}</div>
+        {!timings && !loading && <p className="prayer-empty-note">{isArabic ? 'حدد موقعك أو ادخله يدويًا لعرض المواقيت.' : 'Set your location or enter it manually to see prayer times.'}</p>}
+        <div className="prayer-time-format"><span>{isArabic ? 'صيغة العرض' : 'Display format'}</span><div className="time-format-switch" role="group" aria-label={isArabic ? 'صيغة الوقت' : 'Time format'}><button type="button" className={timeFormat === '24' ? 'active' : ''} aria-pressed={timeFormat === '24'} onClick={() => changeTimeFormat('24')}>24-hour</button><button type="button" className={timeFormat === '12' ? 'active' : ''} aria-pressed={timeFormat === '12'} onClick={() => changeTimeFormat('12')}>12-hour</button></div></div>
       </section>
 
       <aside className="prayer-side-column">
         <section className="prayer-location-card content-card">
-          <div className="prayer-card-heading"><MapPin size={20} /><div><h2>{isArabic ? 'موقعك' : 'Your location'}</h2><p>{isArabic ? 'يُستخدم لحساب المواقيت فقط.' : 'Used only to calculate prayer times.'}</p></div></div>
-          <button type="button" className="button button-primary full-width" onClick={detectLocation} disabled={locating}>{locating ? <LoaderCircle size={17} className="spin" /> : <LocateFixed size={17} />}{locating ? (isArabic ? 'جارٍ تحديد موقعك…' : 'Detecting your location…') : (isArabic ? 'تحديد موقعي تلقائيًا' : 'Detect my location automatically')}</button>
+          <div className="prayer-card-heading"><MapPin size={20} /><div><h2>{isArabic ? 'موقعك' : 'Your location'}</h2><p>{displayPlace ? placeLabel(displayPlace, settings.lang) : (isArabic ? 'يُستخدم لحساب المواقيت فقط.' : 'Used only to calculate prayer times.')}</p></div></div>
+          <button type="button" className="button button-primary full-width" onClick={() => detectLocation(false)} disabled={locating}>{locating ? <LoaderCircle size={17} className="spin" /> : <LocateFixed size={17} />}{locating ? (isArabic ? 'جارٍ تحديد موقعك…' : 'Detecting your location…') : (isArabic ? 'تحديد موقعي تلقائيًا' : 'Detect my location automatically')}</button>
           {location && <div className="prayer-coordinates" dir="ltr"><Navigation size={14} />{Number(location.latitude).toFixed(3)}, {Number(location.longitude).toFixed(3)}</div>}
-          {locationError && <div className="prayer-location-error" role="alert"><AlertCircle size={15} />{locationErrorText(locationError, isArabic)}</div>}
-          <details className="prayer-manual"><summary>{isArabic ? 'إدخال الموقع يدويًا' : 'Enter location manually'}</summary><form onSubmit={submitManualLocation}><label><span>{isArabic ? 'خط العرض' : 'Latitude'}</span><input type="number" step="any" min="-90" max="90" value={manualLat} onChange={(event) => setManualLat(event.target.value)} required /></label><label><span>{isArabic ? 'خط الطول' : 'Longitude'}</span><input type="number" step="any" min="-180" max="180" value={manualLng} onChange={(event) => setManualLng(event.target.value)} required /></label><button type="submit" className="button button-secondary full-width"><Check size={16} />{isArabic ? 'حفظ واستخدام الموقع' : 'Save and use location'}</button></form></details>
+          {locationError && <div className="prayer-location-error" role="alert"><AlertCircle size={15} />{prayerLocationErrorText(locationError, isArabic)}</div>}
+          <form className="prayer-place-search" onSubmit={doSearch} role="search"><label htmlFor="prayer-place-search">{isArabic ? 'البحث عن مدينة أو دولة أو مكان' : 'Search city, country or place'}</label><div><Search size={15} /><input id="prayer-place-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isArabic ? 'مثال: العين أو الإمارات' : 'e.g. Al Ain or UAE'} autoComplete="off" /><button type="submit" className="button button-secondary button-small" disabled={searching}>{searching ? (isArabic ? 'جارٍ البحث…' : 'Searching…') : (isArabic ? 'بحث' : 'Search')}</button></div></form>
+          {results.length > 0 && <ul className="place-search-results">{results.map((result) => <li key={result.id}><button type="button" onClick={() => choosePlace(result)}><strong>{placeName(result, settings.lang)}</strong><span>{placeLabel(result, settings.lang)}</span></button></li>)}</ul>}
+          {searchError && <p className="prayer-location-error" role="alert">{isArabic ? 'تعذر البحث. حاول مرة أخرى أو أدخل الإحداثيات.' : 'Search is unavailable. Try again or enter coordinates.'}</p>}
+          <details className="prayer-manual"><summary>{isArabic ? 'إدخال الموقع يدويًا' : 'Enter location manually'}</summary><form onSubmit={submitManualLocation}><label><span>{isArabic ? 'Latitude' : 'Latitude'}</span><input aria-label={isArabic ? 'Latitude' : 'Latitude'} type="number" step="any" min="-90" max="90" value={manualLat} onChange={(event) => setManualLat(event.target.value)} required /></label><label><span>{isArabic ? 'Longitude' : 'Longitude'}</span><input aria-label={isArabic ? 'Longitude' : 'Longitude'} type="number" step="any" min="-180" max="180" value={manualLng} onChange={(event) => setManualLng(event.target.value)} required /></label><button type="submit" className="button button-secondary full-width"><Check size={16} />{isArabic ? 'حفظ واستخدام الموقع' : 'Save and use location'}</button></form></details>
+          <p className="geocoding-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · Photon</p>
         </section>
 
         <section className="prayer-notification-card content-card">
-          <div className="prayer-card-heading">{notificationsEnabled ? <BellRing size={20} /> : <Bell size={20} />}<div><h2>{isArabic ? 'تنبيهات الصلاة' : 'Prayer notifications'}</h2><p>{isArabic ? 'تعمل أثناء بقاء الصفحة مفتوحة.' : 'Works while this page stays open.'}</p></div></div>
+          <div className="prayer-card-heading">{notificationsEnabled ? <BellRing size={20} /> : <Bell size={20} />}<div><h2>{isArabic ? 'تنبيهات الصلاة' : 'Prayer notifications'}</h2><p>{isArabic ? 'تعمل أثناء بقاء الصفحة مفتوحة، ويمكنك اختيار الصلوات.' : 'Works while this page stays open; choose individual prayers.'}</p></div></div>
           <button type="button" className="button button-secondary full-width" onClick={toggleNotifications} disabled={permission === 'unsupported'}>{notificationsEnabled ? <BellRing size={17} /> : <Bell size={17} />}{notificationsEnabled ? (isArabic ? 'إيقاف التنبيهات' : 'Turn off notifications') : (isArabic ? 'تفعيل تنبيهات المواقيت' : 'Enable prayer notifications')}</button>
           {permission === 'denied' && <p className="prayer-permission-note">{isArabic ? 'إذن التنبيهات مرفوض من إعدادات المتصفح.' : 'Notification permission is blocked in browser settings.'}</p>}
+          <div className="prayer-alert-preferences"><span>{isArabic ? 'الصلوات المفعّلة' : 'Enabled prayers'}</span>{PRAYER_KEYS.map((key) => { const row = PRAYER_ROWS.find((item) => item.key === key); return <button type="button" key={key} className={prayerNotifications[key] !== false ? 'active' : ''} aria-pressed={prayerNotifications[key] !== false} onClick={() => togglePrayerNotification(key)}>{isArabic ? row.ar : row.en}</button>; })}</div>
         </section>
 
         <section className="prayer-method-card content-card">
-          <label><span>{isArabic ? 'طريقة حساب المواقيت' : 'Calculation method'}</span><select value={method} onChange={(event) => { const value = Number(event.target.value); setMethod(value); writeStorage(METHOD_KEY, value); }}>{METHODS.map((item) => <option key={item.id} value={item.id}>{isArabic ? item.ar : item.en}</option>)}</select></label><p>{isArabic ? 'قد تختلف المواقيت حسب الطريقة والمسجد المحلي.' : 'Times may vary by calculation method and local mosque.'}</p>
+          <label><span>{isArabic ? 'طريقة حساب المواقيت' : 'Calculation method'}</span><select value={method} onChange={(event) => changeMethod(event.target.value)}>{PRAYER_METHODS.map((item) => <option key={item.id} value={item.id}>{isArabic ? item.ar : item.en}</option>)}</select></label><p>{isArabic ? 'قد تختلف المواقيت حسب الطريقة والمسجد المحلي.' : 'Times may vary by calculation method and local mosque.'}</p>
         </section>
       </aside>
     </div>
